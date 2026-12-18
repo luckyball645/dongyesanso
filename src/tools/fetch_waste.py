@@ -25,4 +25,5 @@ for page in range(1, (total + per - 1) // per + 1):
 print('rows', len(rows), 'of', total)
 if len(rows) < total * 0.9 or len(rows) < 1000:
     raise SystemExit('받은 행 수가 너무 적어 저장하지 않음')
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({'keys': KEYS, 'rows': rows}, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
