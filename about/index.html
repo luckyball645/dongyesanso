@@ -10,6 +10,7 @@
 <meta property="og:url" content="https://dongyesanso.com/about/">
 <meta property="og:type" content="website">
 <script>window.STATIC=1</script>
+<meta name="naver-site-verification" content="6a10b8687931f345eca0e11bb38165df274e3210">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=Noto+Sans+KR:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -70,7 +71,7 @@ footer nav a{color:var(--mute);margin-right:14px}
 <header>
  <div class="wrap">
   <div class="top"><a class="logo" href="/" id="logo">돈계산소<b>.</b></a><small>사장님·알바·직장인 돈 계산기 · 2027년 기준</small></div>
-  <nav class="scroll" id="nav"><a href="/" class="on">전체</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환수수료</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배민·쿠팡이츠 수수료</a></nav>
+  <nav class="scroll" id="nav"><a href="/" class="on">전체</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환수수료</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배민·쿠팡이츠 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/car-tax/" class="">자동차세</a></nav>
  </div>
 </header>
 <main class="wrap" id="app"><h1>돈계산소 소개</h1><div class="page"><p>돈계산소는 사장님, 알바생, 직장인이 자주 궁금해하는 돈 계산을 숫자만 넣으면 바로 해주는 무료 계산기 모음이에요.</p><p>작은 가게를 운영하며 배달앱 수수료, 알바 주휴수당, 부가세를 직접 계산해 보던 경험에서 시작했어요. 모든 계산기는 고용노동부, 국세청, 국민건강보험공단 등에서 공개한 법령과 요율을 바탕으로 만들고, 요율이 바뀌면 업데이트해요.</p><h2>꼭 알아두세요</h2><p>계산 결과는 참고용 추정치예요. 실제 금액은 개인 상황과 회사 규정, 법령 개정에 따라 달라질 수 있으니 중요한 결정 전에는 해당 기관에 꼭 확인하세요.</p></div></main>
@@ -179,7 +180,47 @@ const C=[
  run(){const o=num('d2'),dc=Math.min(num('d3'),o),fee=num('d4'),tip=num('d5'),cost=num('d7');const food=o-dc;
   let br=food*num('d1')/100;if($('d8').checked&&o<=10000)br=0;const pay=(food+tip)*num('d6')/100;const vat=(br+pay+fee)*.1;const take=food+tip-br-pay-fee-vat;const left=take-cost;
   return[W(left),rows([['손님 결제 (할인 후 + 배달팁)',W(food+tip)],['중개수수료 '+num('d1')+'%','− '+W(br)],['결제수수료','− '+W(pay)],['가게 부담 배달비','− '+W(fee)],['수수료 부가세 10%','− '+W(vat)],['정산 받는 돈',W(take)],['재료비·포장비','− '+W(cost)],['한 건에서 남는 돈',W(left),1]])+`<div class="cap" style="margin-top:8px">주문금액 대비 앱에 나가는 돈 ${o?((br+pay+fee+vat)/o*100).toFixed(1):0}% · 남는 돈 ${o?(left/o*100).toFixed(1):0}%</div><div class="note">2025년 상생요금제(배민 2025년 2월, 쿠팡이츠 4월 시행) 기준이에요. 가게 할인 금액은 수수료 계산에서 빠져요. 배달비와 결제수수료는 지역·요금제마다 달라서 정산서 숫자를 넣으면 가장 정확해요.</div>`]},
- how:['매출 상위 35% 7.8%, 35~80% 6.8%, 하위 20% 2.0%','가게 부담 배달비 1,900~3,400원 (구간·지역별)','배민은 3개월 단위로 구간을 정하고, 쿠팡이츠는 매달 실매출로 정해 차액을 환급해요','수수료·배달비에는 부가세 10%가 붙어요']}
+ how:['매출 상위 35% 7.8%, 35~80% 6.8%, 하위 20% 2.0%','가게 부담 배달비 1,900~3,400원 (구간·지역별)','배민은 3개월 단위로 구간을 정하고, 쿠팡이츠는 매달 실매출로 정해 차액을 환급해요','수수료·배달비에는 부가세 10%가 붙어요']},
+{id:'loan',name:'대출이자 계산기',vol:'대출',desc:'원리금균등·원금균등·만기일시 월 상환액',
+ form:()=>inp('l1','대출금액','100,000,000')+`<div class="row2">${inp('l2','연 이자율 (%)','4.5')}${inp('l3','대출기간 (개월)','360')}</div>`+sel('l4','상환 방식',[['a','원리금균등 (매달 같은 금액)'],['b','원금균등 (원금 똑같이)'],['c','만기일시 (이자만 내다가 끝에 원금)']]),
+ run(){const P=num('l1'),r=num('l2')/100/12,n=Math.max(1,Math.round(num('l3'))),m=$('l4').value;let first,tot;
+  if(m==='a'){first=r?P*r*(1+r)**n/((1+r)**n-1):P/n;tot=first*n-P}else if(m==='b'){first=P/n+P*r;tot=P*r*(n+1)/2}else{first=P*r;tot=P*r*n}
+  return[W(first)+' /월',rows([['첫 달 상환액',W(first)],m==='b'?['마지막 달 상환액',W(P/n*(1+r))]:['',''],['총 이자',W(tot)],['총 상환액',W(P+tot),1]].filter(x=>x[0]))+(m==='c'?'<div class="note">만기일시는 마지막 달에 원금 '+W(P)+'을 한 번에 갚아요.</div>':'')]},
+ how:['원리금균등: 매달 같은 금액, 초반엔 이자 비중이 커요','원금균등: 원금을 똑같이 나눠 갚아서 총 이자가 가장 적어요','만기일시: 매달 이자만 내고 마지막에 원금을 갚아요','실제 대출은 중도상환수수료, 금리 변동에 따라 달라져요']},
+
+{id:'deposit',name:'예금이자 계산기',vol:'예금',desc:'목돈을 맡기면 세금 떼고 받는 이자',
+ form:()=>inp('e1','예치금액','10,000,000')+`<div class="row2">${inp('e2','연 이자율 (%)','3.0')}${inp('e3','기간 (개월)','12')}</div>`+sel('e4','이자 방식',[['s','단리'],['c','월복리']])+sel('e5','과세',[['0.154','일반과세 15.4%'],['0.095','세금우대 9.5%'],['0','비과세']]),
+ run(){const P=num('e1'),r=num('e2')/100,n=num('e3');const g=$('e4').value==='s'?P*r*n/12:P*((1+r/12)**n-1);const t=T10(g*+$('e5').value);
+  return[W(P+g-t),rows([['세전 이자',W(g)],['이자 세금',W(t)],['세후 이자',W(g-t)],['만기 수령액',W(P+g-t),1]])]},
+ how:['단리: 원금 × 연 이율 × 개월 ÷ 12','월복리: 매달 붙은 이자에도 다시 이자가 붙어요','이자소득세 14% + 지방소득세 1.4% = 15.4%']},
+
+{id:'savings',name:'적금이자 계산기',vol:'적금',desc:'매달 넣는 적금의 만기 금액',
+ form:()=>inp('g1','월 납입액','500,000')+`<div class="row2">${inp('g2','연 이자율 (%)','4.0')}${inp('g3','기간 (개월)','12')}</div>`+sel('g4','이자 방식',[['s','단리'],['c','월복리']])+sel('g5','과세',[['0.154','일반과세 15.4%'],['0.095','세금우대 9.5%'],['0','비과세']]),
+ run(){const A=num('g1'),r=num('g2')/100/12,n=Math.round(num('g3'));let g=0;if($('g4').value==='s')g=A*r*n*(n+1)/2;else for(let k=1;k<=n;k++)g+=A*((1+r)**k-1);const t=T10(g*+$('g5').value);
+  return[W(A*n+g-t),rows([['원금 합계',W(A*n)],['세전 이자',W(g)],['이자 세금',W(t)],['만기 수령액',W(A*n+g-t),1]])+'<div class="note">적금 이자율이 연 4%라도, 매달 넣은 돈마다 맡긴 기간이 달라서 실제로 받는 이자는 원금 전체의 약 절반 수준이에요.</div>']},
+ how:['첫 달 넣은 돈은 n개월, 마지막 달 넣은 돈은 1개월치 이자가 붙어요','단리 이자 = 월 납입액 × 월 이율 × n(n+1)/2','이자소득세 15.4%']},
+
+{id:'hourly',name:'시급 월급 계산기',vol:'알바·직장인',desc:'시급·월급·연봉을 서로 바꿔 계산',
+ form:()=>sel('h0','무엇을 넣을까요',[['h','시급'],['m','월급'],['y','연봉']])+inp('h1','금액',MW.toLocaleString())+inp('h2','주 근무시간','40','주휴 포함 계산'),
+ run(){const w=Math.min(num('h2'),40);const mh=Math.round((w+(w>=15?w/40*8:0))*4.345);let h=num('h1'),k=$('h0').value;if(k==='m')h=h/mh;if(k==='y')h=h/12/mh;
+  return[W(h)+' /시간',rows([['시급',W(h)],['월 유급시간',mh.toFixed(1)+'시간'],['월급',W(h*mh)],['연봉',W(h*mh*12),1]])+(h<MW?`<div class="note">2027년 최저시급 ${MW.toLocaleString()}원보다 낮아요.</div>`:'')]},
+ how:['주 40시간이면 월 유급시간 209시간 (주휴 8시간 포함)','월급 = 시급 × 209시간, 2027 최저 월급 2,236,300원','주 15시간 미만은 주휴수당이 없어요']},
+
+{id:'brokerage',name:'중개수수료 계산기',vol:'이사·집',desc:'매매·전세·월세 복비 상한액',
+ form:()=>sel('k0','거래 종류',[['s','매매'],['j','전세'],['w','월세']])+sel('k1','물건',[['h','주택'],['o','오피스텔 (85㎡ 이하 주거용)'],['x','그 외 (상가·토지 등)']])+inp('k2','매매가 또는 보증금','300,000,000')+inp('k3','월세','0','월세일 때만'),
+ run(){const t=$('k0').value,o=$('k1').value;let v=num('k2');if(t==='w'){v=v+num('k3')*100;if(v<5e7)v=num('k2')+num('k3')*70}
+  let rate,cap=Infinity;if(o==='h'){const S=[[5e7,.006,25e4],[2e8,.005,8e5],[9e8,.004],[12e8,.005],[15e8,.006],[Infinity,.007]],R=[[5e7,.005,2e5],[1e8,.004,3e5],[6e8,.003],[12e8,.004],[15e8,.005],[Infinity,.006]];const b=(t==='s'?S:R).find(x=>v<x[0]);rate=b[1];cap=b[2]||Infinity}else if(o==='o')rate=t==='s'?.005:.004;else rate=.009;
+  const f=Math.min(v*rate,cap);
+  return[W(f),rows([['거래금액 (환산)',W(v)],['상한요율',(rate*100).toFixed(1)+'%'],['한도액',cap===Infinity?'없음':W(cap)],['중개수수료 상한',W(f),1],['부가세 10% 포함 시',W(f*1.1)]])+'<div class="note">상한액이에요. 이 안에서 중개사와 협의해 정해요. 간이과세 중개사는 부가세가 다를 수 있어요.</div>']},
+ how:['월세 환산 = 보증금 + 월세 × 100 (5천만 원 미만이면 × 70)','주택 매매 2억~9억 0.4%, 9억~12억 0.5%','주택 임대 1억~6억 0.3%','공인중개사법 시행규칙 (2021.10.19 개정) 기준']},
+
+{id:'car-tax',name:'자동차세 계산기',vol:'자동차',desc:'배기량·연식으로 1년 자동차세와 연납 할인',
+ form:()=>sel('c0','차 종류',[['g','일반 승용차 (휘발유·경유·LPG)'],['e','전기차·수소차']])+`<div class="row2">${inp('c1','배기량 (cc)','1998')}${inp('c2','처음 등록한 해','2022')}</div>`+inp('c3','올해 (과세연도)','2027'),
+ run(){const e=$('c0').value==='e';let base;if(e)base=100000;else{const cc=num('c1');base=cc*(cc<=1000?80:cc<=1600?140:200)}
+  const age=Math.max(1,num('c3')-num('c2')+1);const cut=e||age<3?0:Math.min(age-2,10)*.05;const tax=base*(1-cut),edu=tax*.3,tot=tax+edu;const y=tot*(334/365)*.05;
+  return[W(tot)+' /년',rows([['자동차세',W(base)],['차령 경감',e?'해당 없음':Math.round(cut*100)+'% ('+age+'년차)'],['경감 후 자동차세',W(tax)],['지방교육세 30%',W(edu)],['1년 합계',W(tot),1],['1월 연납 시 할인 (약 4.6%)','− '+W(y)],['1월 연납 금액',W(tot-y)]])+'<div class="note">비영업용 승용차 기준이에요. 1월 연납 할인율(시행령상 5%를 남은 기간만큼)은 법령 개정에 따라 바뀔 수 있어요.</div>']},
+ how:['cc당 세액: 1,000cc 이하 80원, 1,600cc 이하 140원, 초과 200원','3년차부터 해마다 5%씩 경감, 최대 50%','지방교육세는 자동차세의 30%','전기차는 연 10만 원 + 교육세 3만 원','지방세법 제127조, 제128조']}
+
 ];
 
 let cur=null;
@@ -190,7 +231,7 @@ function route(){
  const id=S?document.body.dataset.page:location.hash.slice(1);cur=C.find(c=>c.id===id)||null;nav();
  if(S&&id&&id!=='home'&&!cur)return;
  if(!cur){if(!S)document.title='돈계산소';
-  $('app').innerHTML=`<h1>돈 계산, 숫자만 넣으면 끝</h1><p class="lead">퇴직금부터 배달앱 수수료까지, 사장님·알바·직장인이 자주 찾는 계산기 10개를 2027년 최저임금(시급 10,700원)과 최신 요율로 맞췄어요.</p><div class="grid">`+C.map(c=>`<a class="card" href="${U(c.id)}"><em>${c.vol}</em><b>${c.name}</b><span>${c.desc}</span></a>`).join('')+`</div><div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div>`;scrollTo(0,0);return}
+  $('app').innerHTML=`<h1>돈 계산, 숫자만 넣으면 끝</h1><p class="lead">퇴직금부터 배달앱 수수료까지, 사장님·알바·직장인이 자주 찾는 계산기 ${C.length}개를 2027년 최저임금(시급 10,700원)과 최신 요율로 맞췄어요.</p><div class="grid">`+C.map(c=>`<a class="card" href="${U(c.id)}"><em>${c.vol}</em><b>${c.name}</b><span>${c.desc}</span></a>`).join('')+`</div><div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div>`;scrollTo(0,0);return}
  if(!S)document.title=cur.name+' 2027 | 돈계산소';
  $('app').innerHTML=`<h1>${cur.name}</h1><p class="lead">${cur.desc}. 2027년 기준으로 바로 계산돼요.</p><div class="calc"><form class="box" id="f" onsubmit="return false">${cur.form()}</form><div class="box"><div class="cap">예상 결과</div><div class="big" id="rbig"></div><div id="rbody"></div></div></div><div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div><h2>이렇게 계산해요</h2><ul class="how">${cur.how.map(x=>`<li>${x}</li>`).join('')}</ul><p class="cap">결과는 참고용이에요. 실제 금액은 상황에 따라 달라질 수 있어요.</p>`;
  cur.init?.();$('f').addEventListener('input',calc);$('f').addEventListener('change',calc);calc();scrollTo(0,0);
