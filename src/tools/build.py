@@ -27,3 +27,7 @@ open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="U
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 open(os.path.join(OUT,'CNAME'),'w').write('dongyesanso.com\n')
 print(len(urls),'pages')
+# 대형폐기물 수수료 페이지(/waste/)도 같이 만들고 sitemap에 넣기
+import subprocess,sys
+if os.path.exists(os.path.join(os.path.dirname(__file__),'..','data','waste.json')):
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'build_waste.py'),OUT],check=True)
