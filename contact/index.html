@@ -71,7 +71,7 @@ footer nav a{color:var(--mute);margin-right:14px}
 <header>
  <div class="wrap">
   <div class="top"><a class="logo" href="/" id="logo">돈계산소<b>.</b></a><small>사장님·알바·직장인 돈 계산기 · 2027년 기준</small></div>
-  <nav class="scroll" id="nav"><a href="/" class="on">전체</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환수수료</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배민·쿠팡이츠 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/car-tax/" class="">자동차세</a></nav>
+  <nav class="scroll" id="nav"><a href="/" class="on">전체</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환수수료</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배민·쿠팡이츠 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/car-tax/" class="">자동차세</a><a href="/waste/" class="">대형폐기물</a></nav>
  </div>
 </header>
 <main class="wrap" id="app"><h1>문의</h1><div class="page"><p>계산이 틀렸거나, 있었으면 하는 계산기가 있으면 알려주세요. 확인 후 고칠게요.</p><p>이메일: <b>luckyball645@gmail.com</b></p></div></main>
@@ -226,12 +226,13 @@ const C=[
 let cur=null;
 const calc=()=>{if(!cur)return;const [big,body]=cur.run();$('rbig').innerHTML=big;$('rbody').innerHTML=body};
 const S=window.STATIC,U=id=>S?(id?'/'+id+'/':'/'):'#'+(id||'home');
-const nav=()=>{$('logo').href=U();$('nav').innerHTML=`<a href="${U()}" class="${!cur?'on':''}">전체</a>`+C.map(c=>`<a href="${U(c.id)}" class="${cur===c?'on':''}">${c.name.replace(' 계산기','')}</a>`).join('')};
+const WP=document.body.dataset.page==='waste';
+const nav=()=>{$('logo').href=U();$('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP?'on':''}">전체</a>`+C.map(c=>`<a href="${U(c.id)}" class="${cur===c?'on':''}">${c.name.replace(' 계산기','')}</a>`).join('')+`<a href="/waste/" class="${WP?'on':''}">대형폐기물</a>`};
 function route(){
  const id=S?document.body.dataset.page:location.hash.slice(1);cur=C.find(c=>c.id===id)||null;nav();
  if(S&&id&&id!=='home'&&!cur)return;
  if(!cur){if(!S)document.title='돈계산소';
-  $('app').innerHTML=`<h1>돈 계산, 숫자만 넣으면 끝</h1><p class="lead">퇴직금부터 배달앱 수수료까지, 사장님·알바·직장인이 자주 찾는 계산기 ${C.length}개를 2027년 최저임금(시급 10,700원)과 최신 요율로 맞췄어요.</p><div class="grid">`+C.map(c=>`<a class="card" href="${U(c.id)}"><em>${c.vol}</em><b>${c.name}</b><span>${c.desc}</span></a>`).join('')+`</div><div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div>`;scrollTo(0,0);return}
+  $('app').innerHTML=`<h1>돈 계산, 숫자만 넣으면 끝</h1><p class="lead">퇴직금부터 배달앱 수수료까지, 사장님·알바·직장인이 자주 찾는 계산기 ${C.length}개를 2027년 최저임금(시급 10,700원)과 최신 요율로 맞췄어요.</p><div class="grid">`+C.map(c=>`<a class="card" href="${U(c.id)}"><em>${c.vol}</em><b>${c.name}</b><span>${c.desc}</span></a>`).join('')+`</div><h2>생활 정보</h2><div class="grid"><a class="card" href="/waste/"><em>전국 143개 시군구</em><b>대형폐기물 수수료 조회</b><span>침대·소파·냉장고 버리는 비용과 버리는 방법</span></a></div><div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div>`;scrollTo(0,0);return}
  if(!S)document.title=cur.name+' 2027 | 돈계산소';
  $('app').innerHTML=`<h1>${cur.name}</h1><p class="lead">${cur.desc}. 2027년 기준으로 바로 계산돼요.</p><div class="calc"><form class="box" id="f" onsubmit="return false">${cur.form()}</form><div class="box"><div class="cap">예상 결과</div><div class="big" id="rbig"></div><div id="rbody"></div></div></div><div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div><h2>이렇게 계산해요</h2><ul class="how">${cur.how.map(x=>`<li>${x}</li>`).join('')}</ul><p class="cap">결과는 참고용이에요. 실제 금액은 상황에 따라 달라질 수 있어요.</p>`;
  cur.init?.();$('f').addEventListener('input',calc);$('f').addEventListener('change',calc);calc();scrollTo(0,0);
