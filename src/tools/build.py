@@ -13,7 +13,7 @@ static={
 }
 def page(pid,title,desc,body=''):
     path='/' if pid=='home' else f'/{pid}/'
-    t=s.replace('<title>돈계산소</title>',f'<title>{html.escape(title)}</title>\n<meta name="description" content="{html.escape(desc)}">\n<link rel="canonical" href="{DOM}{path}">\n<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n<meta property="og:url" content="{DOM}{path}">\n<meta property="og:type" content="website">\n<script>window.STATIC=1</script>',1)
+    t=s.replace('<title>돈계산소</title>',f'<title>{html.escape(title)}</title>\n<meta name="description" content="{html.escape(desc)}">\n<link rel="canonical" href="{DOM}{path}">\n<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n<meta property="og:url" content="{DOM}{path}">\n<meta property="og:type" content="website">\n<script>window.STATIC=1</script>\n<meta name="naver-site-verification" content="6a10b8687931f345eca0e11bb38165df274e3210">',1)
     t=re.sub(r'<meta name="claude:search"[^>]*>\n','',t)
     t=t.replace('<body>',f'<body data-page="{pid}">',1)
     if body: t=t.replace('<main class="wrap" id="app"></main>',f'<main class="wrap" id="app">{body}</main>')
