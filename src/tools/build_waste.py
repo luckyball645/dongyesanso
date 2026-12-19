@@ -67,12 +67,18 @@ tpl = open(SRC, encoding='utf-8').read()
 
 
 def page(path, title, desc, body):
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "돈계산소", "item": f"{DOM}/"},
+              {"@type": "ListItem", "position": 2, "name": "대형폐기물 수수료", "item": f"{DOM}/waste/"}]
+    if path != '/waste/':
+        crumbs.append({"@type": "ListItem", "position": 3, "name": title.split(' | ')[0], "item": f"{DOM}{quote(path)}"})
+    ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}, ensure_ascii=False, separators=(',', ':'))
     t = tpl.replace('<title>돈계산소</title>',
         f'<title>{E(title)}</title>\n<meta name="description" content="{E(desc)}">\n'
         f'<link rel="canonical" href="{DOM}{quote(path)}">\n<meta property="og:title" content="{E(title)}">\n'
         f'<meta property="og:description" content="{E(desc)}">\n<meta property="og:url" content="{DOM}{quote(path)}">\n'
         f'<meta property="og:type" content="website">\n<script>window.STATIC=1</script>\n'
         f'<meta name="naver-site-verification" content="6a10b8687931f345eca0e11bb38165df274e3210">\n'
+        f'<script type="application/ld+json">{ld}</script>\n'
         f'<style>.tbl td:nth-child(2){{color:var(--mute);font-size:14px}}.tbl th{{font-size:13px;color:var(--mute)}}'
         f'.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}}.chips a{{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:14px;text-decoration:none}}'
         f'.chips a:hover{{border-color:var(--acc)}}.crumb{{font-size:14px;color:var(--mute);margin-bottom:8px}}.crumb a{{color:var(--mute)}}'
