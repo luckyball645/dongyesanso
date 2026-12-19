@@ -178,7 +178,7 @@ def main():
                 f'<h1>{E(sh)} 대형폐기물 수수료</h1><p class="lead">{lead}</p>'
                 f'<label>품목 찾기<input id="q" placeholder="예: 침대, 냉장고, 소파" autocomplete="off"></label>'
                 + (f'<div class="chips">{chips}</div>' if chips else '')
-                + tables + HOW
+                + tables + f'<div class="note"><b>{E(sh)} 종량제봉투 가격도 찾으시나요?</b> · <a href="/bag/{quote(sl)}/">{E(lab)} 종량제봉투 5L·10L·20L·50L 가격표 바로 보기 →</a></div>' + HOW
                 + f'<p class="cap">출처: 공공데이터포털 「전국대형폐기물수거수수료정보표준데이터」 · 관리기관 {E(inst)} · 데이터 기준일 {E(date)}. '
                   f'수수료는 바뀔 수 있으니 신고할 때 구청·시청 안내를 꼭 확인하세요.</p>' + FILTER_JS)
         title = f'{sh} 대형폐기물 수수료 · 스티커 가격 ({lab}) | 돈계산소'

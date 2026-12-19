@@ -30,7 +30,7 @@ def make_ld(pid,title,desc):
             items.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS[pid]]})
     return ''.join(f'\n<script type="application/ld+json">{json.dumps(x,ensure_ascii=False,separators=(",",":"))}</script>' for x in items)
 
-pages=[('home','돈계산소 | 퇴직금·실업급여·부가세·취득세·전기요금 계산기 2027','퇴직금, 실업급여, 부가세, 4대보험, 주휴수당, 취득세, 전기요금, 배민·쿠팡이츠 수수료, 대형폐기물까지. 2027년 최저임금과 최신 요율로 맞춘 무료 돈 계산기 모음.','')]
+pages=[('home','돈계산소 | 퇴직금·실업급여·취득세·전기요금·종량제봉투·대형폐기물 2027','퇴직금, 실업급여, 부가세, 4대보험, 취득세, 전기요금, 주식 물타기, 대형폐기물, 전국 종량제봉투 가격까지. 2027년 최신 요율과 공식 공공데이터로 바로 확인하는 무료 생활 돈 계산기 모음.','')]
 for i,n,d in calcs: pages.append((i,f'{n} 2027 | 돈계산소',f'{d}. 2027년 기준 최신 요율로 바로 계산하는 무료 {n}.',''))
 static={
 'about':('소개','돈계산소 소개','<h1>돈계산소 소개</h1><div class="page"><p>돈계산소는 사장님, 알바생, 직장인이 자주 궁금해하는 돈 계산을 숫자만 넣으면 바로 해주는 무료 계산기 모음이에요.</p><p>작은 가게를 운영하며 배달앱 수수료, 알바 주휴수당, 부가세를 직접 계산해 보던 경험에서 시작했어요. 모든 계산기는 고용노동부, 국세청, 행정안전부, 한국전력공사, 국민건강보험공단 등에서 공개한 법령과 요율을 바탕으로 만들고, 요율이 바뀌면 업데이트해요.</p><h2>꼭 알아두세요</h2><p>계산 결과는 참고용 추정치예요. 실제 금액은 개인 상황과 회사 규정, 법령 개정에 따라 달라질 수 있으니 중요한 결정 전에는 해당 기관에 꼭 확인하세요.</p></div>'),
@@ -54,7 +54,9 @@ open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version=
 open(os.path.join(OUT,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 open(os.path.join(OUT,'CNAME'),'w',encoding='utf-8').write('dongyesanso.com\n')
 print(len(urls),'pages',f'(FAQ schema: {len(FAQS)} calcs)')
-# 대형폐기물 수수료 페이지(/waste/)도 같이 만들고 sitemap에 넣기
+# 대형폐기물(/waste/) 및 종량제봉투(/bag/) 페이지도 같이 만들고 sitemap에 넣기
 import subprocess,sys
 if os.path.exists(os.path.join(os.path.dirname(__file__),'..','data','waste.json')):
     subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'build_waste.py'),OUT],check=True)
+if os.path.exists(os.path.join(os.path.dirname(__file__),'..','data','bag.json')):
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'build_bag.py'),OUT],check=True)

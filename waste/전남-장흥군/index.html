@@ -89,17 +89,23 @@ h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .waste-hit span{display:block;font-size:13.5px;color:var(--mute)}
 .waste-hit a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--ok);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 
-/* Waste feature banner (TOP spotlight!) */
-.banner{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:16px;align-items:center;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 24px;margin:0 0 18px;box-shadow:var(--sh2)}
-@media(max-width:720px){.banner{grid-template-columns:minmax(0,1fr)}}
-.banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:6px}
-.banner h2{margin:0 0 5px;font-size:21px;letter-spacing:-.02em;color:#fff}
-.banner p{margin:0;font-size:14.5px;color:rgba(248,250,252,.82)}
-.banner-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .15s}
+/* Living cost feature banners (TOP 2-col spotlight: Waste + Bag!) */
+.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+@media(max-width:860px){.banner-grid{grid-template-columns:minmax(0,1fr)}}
+.banner{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 22px;box-shadow:var(--sh2)}
+.banner.bag{background:linear-gradient(135deg,#132c29 0%,#1b433e 100%)}
+.banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:7px}
+.banner.bag .b-tag{background:rgba(45,212,191,.18);color:#99f6e4}
+.banner h2{margin:0 0 5px;font-size:20px;letter-spacing:-.02em;color:#fff}
+.banner p{margin:0;font-size:14px;color:rgba(248,250,252,.82);line-height:1.5}
+.banner-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.banner-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;white-space:nowrap;text-decoration:none;transition:background .15s}
 .banner-cta:hover{background:var(--acc-h)}
-.banner-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.banner-chips a{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.11);color:#fff;text-decoration:none}
-.banner-chips a:hover{background:rgba(255,255,255,.22)}
+.banner.bag .banner-cta{background:#0f766e}
+.banner.bag .banner-cta:hover{background:#0d5f59}
+.banner-chips{display:flex;gap:6px;flex-wrap:wrap}
+.banner-chips a{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.banner-chips a:hover{background:rgba(255,255,255,.24)}
 
 /* Trust KPI strip */
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
@@ -203,10 +209,10 @@ footer nav a:hover{color:var(--acc)}
    <small>사장님·알바·직장인 생활 돈 계산기</small>
    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button>
   </div>
-  <nav class="scroll" id="nav"><a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/car-tax/" class="">자동차세</a></nav>
+  <nav class="scroll" id="nav"><a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/bag/" class="waste-pill">종량제봉투</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/car-tax/" class="">자동차세</a></nav>
  </div>
 </header>
-<main class="wrap" id="app"><div class="crumb"><a href="/waste/">대형폐기물 수수료</a> › 전라남도 장흥군</div><h1>장흥군 대형폐기물 수수료</h1><p class="lead">전라남도 장흥군에서 대형폐기물을 버릴 때 내는 수수료를 품목별로 정리했어요. 품목 58개, 대표 품목은 규격에 따라 침대 10,000원 ~ 20,000원, 냉장고 6,000원 ~ 15,000원, 세탁기 7,000원, 책상 6,000원 ~ 7,000원이에요.</p><label>품목 찾기<input id="q" placeholder="예: 침대, 냉장고, 소파" autocomplete="off"></label><div class="chips"><a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a><a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a><a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a><a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a></div><section data-g><h2>가구류 (19)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="서랍장5단미만"><td>서 랍 장</td><td>5단 미만</td><td>7,000원</td></tr><tr data-k="서랍장5단이상"><td>서 랍 장</td><td>5단 이상</td><td>10,000원</td></tr><tr data-k="식탁4인용미만"><td>식 탁</td><td>4인용 미만</td><td>6,000원</td></tr><tr data-k="식탁4인용이상"><td>식 탁</td><td>4인용 이상</td><td>7,000원</td></tr><tr data-k="씽크대60㎝한짝당"><td>씽 크 대</td><td>60㎝ 한짝당</td><td>5,000원</td></tr><tr data-k="응접세트1인의자"><td>응 접 세 트</td><td>1인 의자</td><td>2,000원</td></tr><tr data-k="응접세트3인이하"><td>응 접 세 트</td><td>3인 이하</td><td>8,000원</td></tr><tr data-k="응접세트4인이상"><td>응 접 세 트</td><td>4인 이상</td><td>12,000원</td></tr><tr data-k="장농90㎝장1쪽"><td>장 농</td><td>90㎝장 1쪽</td><td>14,000원</td></tr><tr data-k="장농120㎝장1쪽"><td>장 농</td><td>120㎝장 1쪽</td><td>22,000원</td></tr><tr data-k="책상편수"><td>책 상</td><td>편수</td><td>6,000원</td></tr><tr data-k="책상양수"><td>책 상</td><td>양수</td><td>7,000원</td></tr><tr data-k="침대2인용메트리트"><td>침 대</td><td>2인용 메트리트</td><td>15,000원</td></tr><tr data-k="침대2인용1세트"><td>침 대</td><td>2인용 1세트</td><td>20,000원</td></tr><tr data-k="침대1인용메트리트"><td>침 대</td><td>1인용 메트리트</td><td>10,000원</td></tr><tr data-k="침대1인용1세트"><td>침 대</td><td>1인용 1세트</td><td>15,000원</td></tr><tr data-k="캐비넷,장식장,화장대,문갑모든규격"><td>캐비넷, 장식장, 화장대, 문갑</td><td>모든 규격</td><td>4,000원</td></tr><tr data-k="피아노그랜드"><td>피 아 노</td><td>그 랜 드</td><td>22,000원</td></tr><tr data-k="피아노어프라이트"><td>피 아 노</td><td>어프라이트</td><td>14,000원</td></tr></table></section><section data-g><h2>가전제품류 (29)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="가스레인지가정용"><td>가 스 레 인 지</td><td>가 정 용</td><td>5,000원</td></tr><tr data-k="가스오븐렌지높이1m이상"><td>가 스 오 븐 렌 지</td><td>높이 1m이상</td><td>30,000원</td></tr><tr data-k="가스오븐렌지높이1m미만"><td>가 스 오 븐 렌 지</td><td>높이 1m미만</td><td>6,000원</td></tr><tr data-k="가습기,다리미,녹즙기,전화기,팩스모든규격"><td>가습기, 다리미, 녹즙기(믹서기), 전화기, 팩스</td><td>모든 규격</td><td>1,000원</td></tr><tr data-k="난로중,대형"><td>난 로</td><td>중, 대형</td><td>7,000원</td></tr><tr data-k="난로소형"><td>난 로</td><td>소형(가정용)</td><td>5,000원</td></tr><tr data-k="냉장고300ℓ미만"><td>냉 장 고</td><td>300ℓ 미만</td><td>6,000원</td></tr><tr data-k="냉장고300ℓ이상"><td>냉 장 고</td><td>300ℓ 이상</td><td>9,000원</td></tr><tr data-k="냉장고500ℓ이상"><td>냉 장 고</td><td>500ℓ 이상</td><td>12,000원</td></tr><tr data-k="냉장고업소용"><td>냉 장 고</td><td>업 소 용</td><td>15,000원</td></tr><tr data-k="보일러20평미만"><td>보 일 러</td><td>20평 미만</td><td>8,000원</td></tr><tr data-k="보일러20평이상"><td>보 일 러</td><td>20평 이상</td><td>15,000원</td></tr><tr data-k="선풍기날개40㎝미만"><td>선 풍 기</td><td>날개 40㎝미만</td><td>3,000원</td></tr><tr data-k="선풍기날개40㎝이상"><td>선 풍 기</td><td>날개 40㎝이상</td><td>5,000원</td></tr><tr data-k="세탁기모든규격"><td>세 탁 기</td><td>모든 규격</td><td>7,000원</td></tr><tr data-k="에어콘66㎡형미만"><td>에 어 콘</td><td>66㎡형 미만</td><td>4,000원</td></tr><tr data-k="에어콘66㎡형이상"><td>에 어 콘</td><td>66㎡형 이상</td><td>7,000원</td></tr><tr data-k="에어콘264㎡형이상"><td>에 어 콘</td><td>264㎡형 이상</td><td>12,000원</td></tr><tr data-k="오디오스피커1개"><td>오 디 오</td><td>스피커 1개</td><td>5,000원</td></tr><tr data-k="오디오본체"><td>오 디 오</td><td>본 체</td><td>15,000원</td></tr><tr data-k="전기담요3인용미만"><td>전 기 담 요</td><td>3인용 미만</td><td>3,000원</td></tr><tr data-k="전기담요3인용이상"><td>전 기 담 요</td><td>3인용 이상</td><td>5,000원</td></tr><tr data-k="컴퓨터키보드"><td>컴 퓨 터</td><td>키보드</td><td>1,000원</td></tr><tr data-k="컴퓨터프린터"><td>컴 퓨 터</td><td>프린터</td><td>3,000원</td></tr><tr data-k="컴퓨터본체"><td>컴 퓨 터</td><td>본 체</td><td>5,000원</td></tr><tr data-k="컴퓨터모니터"><td>컴 퓨 터</td><td>모니터</td><td>5,000원</td></tr><tr data-k="텔레비젼20인치이상"><td>텔 레 비 젼</td><td>20인치 이상</td><td>3,000원</td></tr><tr data-k="텔레비젼21인치이상"><td>텔 레 비 젼</td><td>21인치 이상</td><td>4,000원</td></tr><tr data-k="텔레비젼42인치이상"><td>텔 레 비 젼</td><td>42인치 이상</td><td>7,000원</td></tr></table></section><section data-g><h2>기타 (4)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="물탱크1톤당"><td>물 탱 크</td><td>1톤당</td><td>10,000원</td></tr><tr data-k="솜,스티로폼등1㎡모든규격"><td>솜, 스티로폼 등 1㎡</td><td>모든 규격</td><td>10,000원</td></tr><tr data-k="유리1㎡당모든규격"><td>유리(거울, 판유리) 1㎡당</td><td>모든 규격</td><td>2,000원</td></tr><tr data-k="폐소화기모든규격"><td>폐 소 화 기</td><td>모든 규격</td><td>3,000원</td></tr></table></section><section data-g><h2>생활용품류 (6)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="가방,벽시계,액자,책꽂이,쌀통모든규격"><td>가방, 벽시계, 액자, 책꽂이, 쌀통</td><td>모든 규격</td><td>2,000원</td></tr><tr data-k="모노륨,카펫,장판5㎡당모든규격"><td>모노륨, 카펫, 장판 5㎡당</td><td>모든 규격</td><td>3,000원</td></tr><tr data-k="이불장당"><td>이 불(담요,솜이불)</td><td>장 당</td><td>3,000원</td></tr><tr data-k="자전거아동용"><td>자 전 거</td><td>아동용</td><td>3,000원</td></tr><tr data-k="자전거성인용"><td>자 전 거</td><td>성인용</td><td>4,000원</td></tr><tr data-k="탈수기,유모차,청소기모든규격"><td>탈수기, 유모차, 청소기(가정용)</td><td>모든 규격</td><td>3,000원</td></tr></table></section><h2>대형폐기물 버리는 순서</h2><ol class="how"><li>구청·시청 홈페이지나 대형폐기물 신고 앱에서 품목을 골라 배출 신고를 해요.</li><li>안내된 수수료를 내면 신고번호(또는 납부필증)가 나와요. 동 주민센터나 판매소에서 스티커를 사는 곳도 있어요.</li><li>신고번호를 종이에 적거나 스티커를 물건에 잘 보이게 붙여요.</li><li>정해진 날짜에 집 앞이나 지정 장소에 내놓으면 수거해 가요.</li></ol><div class="note"><b>무료로 버리는 방법</b> · 냉장고, 세탁기, 에어컨, TV 같은 대형 가전은 <a href="https://15990903.or.kr">폐가전제품 무료 방문수거(1599-0903)</a>를 신청하면 수수료 없이 가져가요. 신청 조건은 해당 사이트에서 확인하세요.</div><p class="cap">출처: 공공데이터포털 「전국대형폐기물수거수수료정보표준데이터」 · 관리기관 전남광주통합특별시 장흥군 · 데이터 기준일 2024-10-01. 수수료는 바뀔 수 있으니 신고할 때 구청·시청 안내를 꼭 확인하세요.</p><script>(()=>{const q=document.getElementById("q");if(!q)return;q.addEventListener("input",()=>{const v=q.value.replace(/\s/g,"");document.querySelectorAll("[data-k]").forEach(e=>{e.hidden=v&&!e.dataset.k.includes(v)});document.querySelectorAll("[data-g]").forEach(g=>{g.hidden=!g.querySelector("[data-k]:not([hidden])")})})})()</script></main>
+<main class="wrap" id="app"><div class="crumb"><a href="/waste/">대형폐기물 수수료</a> › 전라남도 장흥군</div><h1>장흥군 대형폐기물 수수료</h1><p class="lead">전라남도 장흥군에서 대형폐기물을 버릴 때 내는 수수료를 품목별로 정리했어요. 품목 58개, 대표 품목은 규격에 따라 침대 10,000원 ~ 20,000원, 냉장고 6,000원 ~ 15,000원, 세탁기 7,000원, 책상 6,000원 ~ 7,000원이에요.</p><label>품목 찾기<input id="q" placeholder="예: 침대, 냉장고, 소파" autocomplete="off"></label><div class="chips"><a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a><a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a><a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a><a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a></div><section data-g><h2>가구류 (19)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="서랍장5단미만"><td>서 랍 장</td><td>5단 미만</td><td>7,000원</td></tr><tr data-k="서랍장5단이상"><td>서 랍 장</td><td>5단 이상</td><td>10,000원</td></tr><tr data-k="식탁4인용미만"><td>식 탁</td><td>4인용 미만</td><td>6,000원</td></tr><tr data-k="식탁4인용이상"><td>식 탁</td><td>4인용 이상</td><td>7,000원</td></tr><tr data-k="씽크대60㎝한짝당"><td>씽 크 대</td><td>60㎝ 한짝당</td><td>5,000원</td></tr><tr data-k="응접세트1인의자"><td>응 접 세 트</td><td>1인 의자</td><td>2,000원</td></tr><tr data-k="응접세트3인이하"><td>응 접 세 트</td><td>3인 이하</td><td>8,000원</td></tr><tr data-k="응접세트4인이상"><td>응 접 세 트</td><td>4인 이상</td><td>12,000원</td></tr><tr data-k="장농90㎝장1쪽"><td>장 농</td><td>90㎝장 1쪽</td><td>14,000원</td></tr><tr data-k="장농120㎝장1쪽"><td>장 농</td><td>120㎝장 1쪽</td><td>22,000원</td></tr><tr data-k="책상편수"><td>책 상</td><td>편수</td><td>6,000원</td></tr><tr data-k="책상양수"><td>책 상</td><td>양수</td><td>7,000원</td></tr><tr data-k="침대2인용메트리트"><td>침 대</td><td>2인용 메트리트</td><td>15,000원</td></tr><tr data-k="침대2인용1세트"><td>침 대</td><td>2인용 1세트</td><td>20,000원</td></tr><tr data-k="침대1인용메트리트"><td>침 대</td><td>1인용 메트리트</td><td>10,000원</td></tr><tr data-k="침대1인용1세트"><td>침 대</td><td>1인용 1세트</td><td>15,000원</td></tr><tr data-k="캐비넷,장식장,화장대,문갑모든규격"><td>캐비넷, 장식장, 화장대, 문갑</td><td>모든 규격</td><td>4,000원</td></tr><tr data-k="피아노그랜드"><td>피 아 노</td><td>그 랜 드</td><td>22,000원</td></tr><tr data-k="피아노어프라이트"><td>피 아 노</td><td>어프라이트</td><td>14,000원</td></tr></table></section><section data-g><h2>가전제품류 (29)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="가스레인지가정용"><td>가 스 레 인 지</td><td>가 정 용</td><td>5,000원</td></tr><tr data-k="가스오븐렌지높이1m이상"><td>가 스 오 븐 렌 지</td><td>높이 1m이상</td><td>30,000원</td></tr><tr data-k="가스오븐렌지높이1m미만"><td>가 스 오 븐 렌 지</td><td>높이 1m미만</td><td>6,000원</td></tr><tr data-k="가습기,다리미,녹즙기,전화기,팩스모든규격"><td>가습기, 다리미, 녹즙기(믹서기), 전화기, 팩스</td><td>모든 규격</td><td>1,000원</td></tr><tr data-k="난로중,대형"><td>난 로</td><td>중, 대형</td><td>7,000원</td></tr><tr data-k="난로소형"><td>난 로</td><td>소형(가정용)</td><td>5,000원</td></tr><tr data-k="냉장고300ℓ미만"><td>냉 장 고</td><td>300ℓ 미만</td><td>6,000원</td></tr><tr data-k="냉장고300ℓ이상"><td>냉 장 고</td><td>300ℓ 이상</td><td>9,000원</td></tr><tr data-k="냉장고500ℓ이상"><td>냉 장 고</td><td>500ℓ 이상</td><td>12,000원</td></tr><tr data-k="냉장고업소용"><td>냉 장 고</td><td>업 소 용</td><td>15,000원</td></tr><tr data-k="보일러20평미만"><td>보 일 러</td><td>20평 미만</td><td>8,000원</td></tr><tr data-k="보일러20평이상"><td>보 일 러</td><td>20평 이상</td><td>15,000원</td></tr><tr data-k="선풍기날개40㎝미만"><td>선 풍 기</td><td>날개 40㎝미만</td><td>3,000원</td></tr><tr data-k="선풍기날개40㎝이상"><td>선 풍 기</td><td>날개 40㎝이상</td><td>5,000원</td></tr><tr data-k="세탁기모든규격"><td>세 탁 기</td><td>모든 규격</td><td>7,000원</td></tr><tr data-k="에어콘66㎡형미만"><td>에 어 콘</td><td>66㎡형 미만</td><td>4,000원</td></tr><tr data-k="에어콘66㎡형이상"><td>에 어 콘</td><td>66㎡형 이상</td><td>7,000원</td></tr><tr data-k="에어콘264㎡형이상"><td>에 어 콘</td><td>264㎡형 이상</td><td>12,000원</td></tr><tr data-k="오디오스피커1개"><td>오 디 오</td><td>스피커 1개</td><td>5,000원</td></tr><tr data-k="오디오본체"><td>오 디 오</td><td>본 체</td><td>15,000원</td></tr><tr data-k="전기담요3인용미만"><td>전 기 담 요</td><td>3인용 미만</td><td>3,000원</td></tr><tr data-k="전기담요3인용이상"><td>전 기 담 요</td><td>3인용 이상</td><td>5,000원</td></tr><tr data-k="컴퓨터키보드"><td>컴 퓨 터</td><td>키보드</td><td>1,000원</td></tr><tr data-k="컴퓨터프린터"><td>컴 퓨 터</td><td>프린터</td><td>3,000원</td></tr><tr data-k="컴퓨터본체"><td>컴 퓨 터</td><td>본 체</td><td>5,000원</td></tr><tr data-k="컴퓨터모니터"><td>컴 퓨 터</td><td>모니터</td><td>5,000원</td></tr><tr data-k="텔레비젼20인치이상"><td>텔 레 비 젼</td><td>20인치 이상</td><td>3,000원</td></tr><tr data-k="텔레비젼21인치이상"><td>텔 레 비 젼</td><td>21인치 이상</td><td>4,000원</td></tr><tr data-k="텔레비젼42인치이상"><td>텔 레 비 젼</td><td>42인치 이상</td><td>7,000원</td></tr></table></section><section data-g><h2>기타 (4)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="물탱크1톤당"><td>물 탱 크</td><td>1톤당</td><td>10,000원</td></tr><tr data-k="솜,스티로폼등1㎡모든규격"><td>솜, 스티로폼 등 1㎡</td><td>모든 규격</td><td>10,000원</td></tr><tr data-k="유리1㎡당모든규격"><td>유리(거울, 판유리) 1㎡당</td><td>모든 규격</td><td>2,000원</td></tr><tr data-k="폐소화기모든규격"><td>폐 소 화 기</td><td>모든 규격</td><td>3,000원</td></tr></table></section><section data-g><h2>생활용품류 (6)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="가방,벽시계,액자,책꽂이,쌀통모든규격"><td>가방, 벽시계, 액자, 책꽂이, 쌀통</td><td>모든 규격</td><td>2,000원</td></tr><tr data-k="모노륨,카펫,장판5㎡당모든규격"><td>모노륨, 카펫, 장판 5㎡당</td><td>모든 규격</td><td>3,000원</td></tr><tr data-k="이불장당"><td>이 불(담요,솜이불)</td><td>장 당</td><td>3,000원</td></tr><tr data-k="자전거아동용"><td>자 전 거</td><td>아동용</td><td>3,000원</td></tr><tr data-k="자전거성인용"><td>자 전 거</td><td>성인용</td><td>4,000원</td></tr><tr data-k="탈수기,유모차,청소기모든규격"><td>탈수기, 유모차, 청소기(가정용)</td><td>모든 규격</td><td>3,000원</td></tr></table></section><div class="note"><b>장흥군 종량제봉투 가격도 찾으시나요?</b> · <a href="/bag/%EC%A0%84%EB%82%A8-%EC%9E%A5%ED%9D%A5%EA%B5%B0/">전라남도 장흥군 종량제봉투 5L·10L·20L·50L 가격표 바로 보기 →</a></div><h2>대형폐기물 버리는 순서</h2><ol class="how"><li>구청·시청 홈페이지나 대형폐기물 신고 앱에서 품목을 골라 배출 신고를 해요.</li><li>안내된 수수료를 내면 신고번호(또는 납부필증)가 나와요. 동 주민센터나 판매소에서 스티커를 사는 곳도 있어요.</li><li>신고번호를 종이에 적거나 스티커를 물건에 잘 보이게 붙여요.</li><li>정해진 날짜에 집 앞이나 지정 장소에 내놓으면 수거해 가요.</li></ol><div class="note"><b>무료로 버리는 방법</b> · 냉장고, 세탁기, 에어컨, TV 같은 대형 가전은 <a href="https://15990903.or.kr">폐가전제품 무료 방문수거(1599-0903)</a>를 신청하면 수수료 없이 가져가요. 신청 조건은 해당 사이트에서 확인하세요.</div><p class="cap">출처: 공공데이터포털 「전국대형폐기물수거수수료정보표준데이터」 · 관리기관 전남광주통합특별시 장흥군 · 데이터 기준일 2024-10-01. 수수료는 바뀔 수 있으니 신고할 때 구청·시청 안내를 꼭 확인하세요.</p><script>(()=>{const q=document.getElementById("q");if(!q)return;q.addEventListener("input",()=>{const v=q.value.replace(/\s/g,"");document.querySelectorAll("[data-k]").forEach(e=>{e.hidden=v&&!e.dataset.k.includes(v)});document.querySelectorAll("[data-g]").forEach(g=>{g.hidden=!g.querySelector("[data-k]:not([hidden])")})})})()</script></main>
 <footer>
  <div class="wrap">
   <p><b>참고용 안내</b> · 이 사이트의 모든 결과는 공개된 법령과 발표 자료를 바탕으로 한 <b>참고용 추정치</b>예요. 실제 금액은 회사 규정, 개인 상황, 법령 개정에 따라 달라질 수 있어요. 정확한 금액은 고용노동부(국번 없이 1350), 국세청(126), 위택스(지방세), 한국전력공사(123), 국민건강보험공단(1577-1000)에서 꼭 확인하세요.</p>
@@ -522,10 +528,11 @@ const updateMoneyHints=()=>{
 const calc=()=>{if(!cur)return;updateMoneyHints();const [big,body]=cur.run();$('rbig').innerHTML=big;$('rbody').innerHTML=body};
 const S=window.STATIC,U=id=>S?(id?'/'+id+'/':'/'):'#'+(id||'home');
 const WP=document.body.dataset.page==='waste';
+const BP=document.body.dataset.page==='bag';
 const nav=()=>{
   $('logo').href=U();
   const items=C.map(c=>{const short=c.name.replace(' 계산기','');return `<a href="${U(c.id)}" class="${cur===c?'on':''}">${NAV_SHORT[short]||short}</a>`}).join('');
-  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a>`+items;
+  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP&&!BP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a><a href="/bag/" class="waste-pill${BP?' on':''}">종량제봉투</a>`+items;
 };
 
 const cardHtml=c=>`<a class="card" href="${U(c.id)}" data-cat="${c.cat}" data-kw="${(c.name+c.vol+c.desc+CAT_LABEL[c.cat]).replace(/\s/g,'')}"><div class="card-top"><em>${c.vol}</em>${c.isNew?'<span class="new-tag">NEW</span>':''}</div><b>${c.name}</b><span>${c.desc}</span><span class="go-arw">바로 계산 →</span></a>`;
@@ -542,13 +549,18 @@ function bindHome(){
       el.hidden=!(okCat&&okQ);
       if(!el.hidden)vis++;
     });
-    // Also match bulky waste keywords / items!
+    // Also match bulky waste & trash bag keywords / items!
     let matchedWaste=false;
     if(wHit){
       if(q){
         const hitItem=WASTE_ITEMS.find(([,kws])=>kws.some(k=>k.includes(q)||q.includes(k)));
         const isWasteKw=['폐기물','대형폐기물','스티커','버리','수거','가구','가전'].some(k=>k.includes(q)||q.includes(k));
-        if(hitItem){
+        const isBagKw=['종량제','봉투','쓰레기봉투','쓰레기','음식물','마대','재사용','20l','10l','50l','75l','5l','20리터','10리터','50리터'].some(k=>k.includes(q)||q.includes(k));
+        if(isBagKw){
+          matchedWaste=true;
+          wHit.hidden=false;
+          wHit.innerHTML=`<div><b>전국 230개 시군구 종량제봉투 가격 조회</b><span>생활쓰레기·음식물·재사용 봉투 5L·10L·20L·50L 지역별 비교</span></div><a href="/bag/">우리 동네 봉투 가격 →</a>`;
+        }else if(hitItem){
           matchedWaste=true;
           wHit.hidden=false;
           wHit.innerHTML=`<div><b>"${hitItem[0]}" 버리는 비용 바로 보기</b><span>전국 시군구별 대형폐기물 스티커 가격 비교</span></div><a href="/waste/item/${encodeURIComponent(hitItem[0])}/">${hitItem[0]} 수수료 보기 →</a>`;
@@ -582,34 +594,52 @@ function route(){
   <section class="hero-box">
    <span class="hero-kicker">2027 최저시급 10,700원 · 최신 요율 반영</span>
    <h1>돈 계산, 숫자만 넣으면 바로 끝</h1>
-   <p class="lead">퇴직금·실업급여·취득세·전기요금 등 생활 계산기 ${C.length}종과 전국 143개 시군구 대형폐기물 수수료를 무료로 바로 계산해요.</p>
+   <p class="lead">퇴직금·실업급여·취득세·전기요금·물타기 등 생활 계산기 ${C.length}종과 전국 대형폐기물·종량제봉투 가격을 무료로 바로 조회해요.</p>
    <div class="search-wrap">
     <span class="search-ico" aria-hidden="true">⌕</span>
-    <input id="homeQ" type="search" placeholder="계산기 또는 폐기물 품목 검색 (예: 퇴직금, 취득세, 침대, 냉장고)" autocomplete="off" aria-label="계산기 및 폐기물 검색">
+    <input id="homeQ" type="search" placeholder="계산기 · 폐기물 · 종량제봉투 검색 (예: 퇴직금, 물타기, 침대, 20L)" autocomplete="off" aria-label="계산기 및 생활 비용 검색">
    </div>
-   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a>${quick.map(c=>`<a href="${U(c.id)}">${c.name.replace(' 계산기','')}</a>`).join('')}</div>
+   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a><a href="/bag/">종량제봉투</a>${quick.map(c=>`<a href="${U(c.id)}">${NAV_SHORT[c.name.replace(' 계산기','')]||c.name.replace(' 계산기','')}</a>`).join('')}</div>
   </section>
   <div class="waste-hit" id="wasteHit" hidden></div>
-  <section class="banner" aria-label="대형폐기물 수수료 조회">
-   <div>
-    <span class="b-tag">인기 생활 조회 · 전국 143개 시군구 · 품목 40개 비교</span>
-    <h2>대형폐기물 수수료(스티커 가격) 조회</h2>
-    <p>침대·소파·매트리스·냉장고 버릴 때 드는 지역별 비용과 무료 방문수거 방법까지 한 번에 확인하세요.</p>
-    <div class="banner-chips">
-     <a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a>
-     <a href="/waste/item/%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/">매트리스</a>
-     <a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a>
-     <a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a>
-     <a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a>
-     <a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a>
+  <div class="banner-grid">
+   <section class="banner" aria-label="대형폐기물 수수료 조회">
+    <div>
+     <span class="b-tag">전국 143개 시군구 · 품목 40개</span>
+     <h2>대형폐기물 수수료(스티커) 조회</h2>
+     <p>침대·소파·냉장고 버릴 때 드는 지역별 비용과 무료 방문수거 방법을 확인하세요.</p>
     </div>
-   </div>
-   <a class="banner-cta" href="/waste/">우리 동네 조회 →</a>
-  </section>
+    <div class="banner-foot">
+     <div class="banner-chips">
+      <a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a>
+      <a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a>
+      <a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a>
+      <a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a>
+     </div>
+     <a class="banner-cta" href="/waste/">지역 조회 →</a>
+    </div>
+   </section>
+   <section class="banner bag" aria-label="전국 종량제봉투 가격 조회">
+    <div>
+     <span class="b-tag">신규 · 전국 230개 시군구</span>
+     <h2>종량제봉투 가격 조회</h2>
+     <p>우리 동네 생활쓰레기·음식물·재사용 봉투 5L·10L·20L·50L 가격을 한눈에 비교해요.</p>
+    </div>
+    <div class="banner-foot">
+     <div class="banner-chips">
+      <a href="/bag/size/20l/">20L</a>
+      <a href="/bag/size/10l/">10L</a>
+      <a href="/bag/size/50l/">50L</a>
+      <a href="/bag/size/food-2l/">음식물 2L</a>
+     </div>
+     <a class="banner-cta" href="/bag/">지역 조회 →</a>
+    </div>
+   </section>
+  </div>
   <div class="trust">
-   <div><b>${C.length}종</b><span>생활·세금·급여 계산기</span></div>
+   <div><b>${C.length}종</b><span>생활·세금·투자 계산기</span></div>
+   <div><b>230개 지역</b><span>종량제봉투 가격 조회</span></div>
    <div><b>143개 지역</b><span>대형폐기물 수수료 조회</span></div>
-   <div><b>2027 요율</b><span>정부 고시·공식 출처 기준</span></div>
    <div><b>저장 없음</b><span>내 기기 안에서만 계산</span></div>
   </div>
   <div class="tabs" id="catTabs" role="tablist">${tabsHtml}</div>

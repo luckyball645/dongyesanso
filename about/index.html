@@ -87,17 +87,23 @@ h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .waste-hit span{display:block;font-size:13.5px;color:var(--mute)}
 .waste-hit a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--ok);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 
-/* Waste feature banner (TOP spotlight!) */
-.banner{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:16px;align-items:center;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 24px;margin:0 0 18px;box-shadow:var(--sh2)}
-@media(max-width:720px){.banner{grid-template-columns:minmax(0,1fr)}}
-.banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:6px}
-.banner h2{margin:0 0 5px;font-size:21px;letter-spacing:-.02em;color:#fff}
-.banner p{margin:0;font-size:14.5px;color:rgba(248,250,252,.82)}
-.banner-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .15s}
+/* Living cost feature banners (TOP 2-col spotlight: Waste + Bag!) */
+.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+@media(max-width:860px){.banner-grid{grid-template-columns:minmax(0,1fr)}}
+.banner{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 22px;box-shadow:var(--sh2)}
+.banner.bag{background:linear-gradient(135deg,#132c29 0%,#1b433e 100%)}
+.banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:7px}
+.banner.bag .b-tag{background:rgba(45,212,191,.18);color:#99f6e4}
+.banner h2{margin:0 0 5px;font-size:20px;letter-spacing:-.02em;color:#fff}
+.banner p{margin:0;font-size:14px;color:rgba(248,250,252,.82);line-height:1.5}
+.banner-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.banner-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;white-space:nowrap;text-decoration:none;transition:background .15s}
 .banner-cta:hover{background:var(--acc-h)}
-.banner-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.banner-chips a{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.11);color:#fff;text-decoration:none}
-.banner-chips a:hover{background:rgba(255,255,255,.22)}
+.banner.bag .banner-cta{background:#0f766e}
+.banner.bag .banner-cta:hover{background:#0d5f59}
+.banner-chips{display:flex;gap:6px;flex-wrap:wrap}
+.banner-chips a{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.banner-chips a:hover{background:rgba(255,255,255,.24)}
 
 /* Trust KPI strip */
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
@@ -201,7 +207,7 @@ footer nav a:hover{color:var(--acc)}
    <small>사장님·알바·직장인 생활 돈 계산기</small>
    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button>
   </div>
-  <nav class="scroll" id="nav"><a href="/" class="on">전체</a><a href="/waste/" class="waste-pill">대형폐기물</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/car-tax/" class="">자동차세</a></nav>
+  <nav class="scroll" id="nav"><a href="/" class="on">전체</a><a href="/waste/" class="waste-pill">대형폐기물</a><a href="/bag/" class="waste-pill">종량제봉투</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/car-tax/" class="">자동차세</a></nav>
  </div>
 </header>
 <main class="wrap" id="app"><h1>돈계산소 소개</h1><div class="page"><p>돈계산소는 사장님, 알바생, 직장인이 자주 궁금해하는 돈 계산을 숫자만 넣으면 바로 해주는 무료 계산기 모음이에요.</p><p>작은 가게를 운영하며 배달앱 수수료, 알바 주휴수당, 부가세를 직접 계산해 보던 경험에서 시작했어요. 모든 계산기는 고용노동부, 국세청, 행정안전부, 한국전력공사, 국민건강보험공단 등에서 공개한 법령과 요율을 바탕으로 만들고, 요율이 바뀌면 업데이트해요.</p><h2>꼭 알아두세요</h2><p>계산 결과는 참고용 추정치예요. 실제 금액은 개인 상황과 회사 규정, 법령 개정에 따라 달라질 수 있으니 중요한 결정 전에는 해당 기관에 꼭 확인하세요.</p></div></main>
@@ -520,10 +526,11 @@ const updateMoneyHints=()=>{
 const calc=()=>{if(!cur)return;updateMoneyHints();const [big,body]=cur.run();$('rbig').innerHTML=big;$('rbody').innerHTML=body};
 const S=window.STATIC,U=id=>S?(id?'/'+id+'/':'/'):'#'+(id||'home');
 const WP=document.body.dataset.page==='waste';
+const BP=document.body.dataset.page==='bag';
 const nav=()=>{
   $('logo').href=U();
   const items=C.map(c=>{const short=c.name.replace(' 계산기','');return `<a href="${U(c.id)}" class="${cur===c?'on':''}">${NAV_SHORT[short]||short}</a>`}).join('');
-  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a>`+items;
+  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP&&!BP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a><a href="/bag/" class="waste-pill${BP?' on':''}">종량제봉투</a>`+items;
 };
 
 const cardHtml=c=>`<a class="card" href="${U(c.id)}" data-cat="${c.cat}" data-kw="${(c.name+c.vol+c.desc+CAT_LABEL[c.cat]).replace(/\s/g,'')}"><div class="card-top"><em>${c.vol}</em>${c.isNew?'<span class="new-tag">NEW</span>':''}</div><b>${c.name}</b><span>${c.desc}</span><span class="go-arw">바로 계산 →</span></a>`;
@@ -540,13 +547,18 @@ function bindHome(){
       el.hidden=!(okCat&&okQ);
       if(!el.hidden)vis++;
     });
-    // Also match bulky waste keywords / items!
+    // Also match bulky waste & trash bag keywords / items!
     let matchedWaste=false;
     if(wHit){
       if(q){
         const hitItem=WASTE_ITEMS.find(([,kws])=>kws.some(k=>k.includes(q)||q.includes(k)));
         const isWasteKw=['폐기물','대형폐기물','스티커','버리','수거','가구','가전'].some(k=>k.includes(q)||q.includes(k));
-        if(hitItem){
+        const isBagKw=['종량제','봉투','쓰레기봉투','쓰레기','음식물','마대','재사용','20l','10l','50l','75l','5l','20리터','10리터','50리터'].some(k=>k.includes(q)||q.includes(k));
+        if(isBagKw){
+          matchedWaste=true;
+          wHit.hidden=false;
+          wHit.innerHTML=`<div><b>전국 230개 시군구 종량제봉투 가격 조회</b><span>생활쓰레기·음식물·재사용 봉투 5L·10L·20L·50L 지역별 비교</span></div><a href="/bag/">우리 동네 봉투 가격 →</a>`;
+        }else if(hitItem){
           matchedWaste=true;
           wHit.hidden=false;
           wHit.innerHTML=`<div><b>"${hitItem[0]}" 버리는 비용 바로 보기</b><span>전국 시군구별 대형폐기물 스티커 가격 비교</span></div><a href="/waste/item/${encodeURIComponent(hitItem[0])}/">${hitItem[0]} 수수료 보기 →</a>`;
@@ -580,34 +592,52 @@ function route(){
   <section class="hero-box">
    <span class="hero-kicker">2027 최저시급 10,700원 · 최신 요율 반영</span>
    <h1>돈 계산, 숫자만 넣으면 바로 끝</h1>
-   <p class="lead">퇴직금·실업급여·취득세·전기요금 등 생활 계산기 ${C.length}종과 전국 143개 시군구 대형폐기물 수수료를 무료로 바로 계산해요.</p>
+   <p class="lead">퇴직금·실업급여·취득세·전기요금·물타기 등 생활 계산기 ${C.length}종과 전국 대형폐기물·종량제봉투 가격을 무료로 바로 조회해요.</p>
    <div class="search-wrap">
     <span class="search-ico" aria-hidden="true">⌕</span>
-    <input id="homeQ" type="search" placeholder="계산기 또는 폐기물 품목 검색 (예: 퇴직금, 취득세, 침대, 냉장고)" autocomplete="off" aria-label="계산기 및 폐기물 검색">
+    <input id="homeQ" type="search" placeholder="계산기 · 폐기물 · 종량제봉투 검색 (예: 퇴직금, 물타기, 침대, 20L)" autocomplete="off" aria-label="계산기 및 생활 비용 검색">
    </div>
-   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a>${quick.map(c=>`<a href="${U(c.id)}">${c.name.replace(' 계산기','')}</a>`).join('')}</div>
+   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a><a href="/bag/">종량제봉투</a>${quick.map(c=>`<a href="${U(c.id)}">${NAV_SHORT[c.name.replace(' 계산기','')]||c.name.replace(' 계산기','')}</a>`).join('')}</div>
   </section>
   <div class="waste-hit" id="wasteHit" hidden></div>
-  <section class="banner" aria-label="대형폐기물 수수료 조회">
-   <div>
-    <span class="b-tag">인기 생활 조회 · 전국 143개 시군구 · 품목 40개 비교</span>
-    <h2>대형폐기물 수수료(스티커 가격) 조회</h2>
-    <p>침대·소파·매트리스·냉장고 버릴 때 드는 지역별 비용과 무료 방문수거 방법까지 한 번에 확인하세요.</p>
-    <div class="banner-chips">
-     <a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a>
-     <a href="/waste/item/%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/">매트리스</a>
-     <a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a>
-     <a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a>
-     <a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a>
-     <a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a>
+  <div class="banner-grid">
+   <section class="banner" aria-label="대형폐기물 수수료 조회">
+    <div>
+     <span class="b-tag">전국 143개 시군구 · 품목 40개</span>
+     <h2>대형폐기물 수수료(스티커) 조회</h2>
+     <p>침대·소파·냉장고 버릴 때 드는 지역별 비용과 무료 방문수거 방법을 확인하세요.</p>
     </div>
-   </div>
-   <a class="banner-cta" href="/waste/">우리 동네 조회 →</a>
-  </section>
+    <div class="banner-foot">
+     <div class="banner-chips">
+      <a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a>
+      <a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a>
+      <a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a>
+      <a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a>
+     </div>
+     <a class="banner-cta" href="/waste/">지역 조회 →</a>
+    </div>
+   </section>
+   <section class="banner bag" aria-label="전국 종량제봉투 가격 조회">
+    <div>
+     <span class="b-tag">신규 · 전국 230개 시군구</span>
+     <h2>종량제봉투 가격 조회</h2>
+     <p>우리 동네 생활쓰레기·음식물·재사용 봉투 5L·10L·20L·50L 가격을 한눈에 비교해요.</p>
+    </div>
+    <div class="banner-foot">
+     <div class="banner-chips">
+      <a href="/bag/size/20l/">20L</a>
+      <a href="/bag/size/10l/">10L</a>
+      <a href="/bag/size/50l/">50L</a>
+      <a href="/bag/size/food-2l/">음식물 2L</a>
+     </div>
+     <a class="banner-cta" href="/bag/">지역 조회 →</a>
+    </div>
+   </section>
+  </div>
   <div class="trust">
-   <div><b>${C.length}종</b><span>생활·세금·급여 계산기</span></div>
+   <div><b>${C.length}종</b><span>생활·세금·투자 계산기</span></div>
+   <div><b>230개 지역</b><span>종량제봉투 가격 조회</span></div>
    <div><b>143개 지역</b><span>대형폐기물 수수료 조회</span></div>
-   <div><b>2027 요율</b><span>정부 고시·공식 출처 기준</span></div>
    <div><b>저장 없음</b><span>내 기기 안에서만 계산</span></div>
   </div>
   <div class="tabs" id="catTabs" role="tablist">${tabsHtml}</div>

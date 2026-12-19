@@ -89,17 +89,23 @@ h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .waste-hit span{display:block;font-size:13.5px;color:var(--mute)}
 .waste-hit a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--ok);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 
-/* Waste feature banner (TOP spotlight!) */
-.banner{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:16px;align-items:center;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 24px;margin:0 0 18px;box-shadow:var(--sh2)}
-@media(max-width:720px){.banner{grid-template-columns:minmax(0,1fr)}}
-.banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:6px}
-.banner h2{margin:0 0 5px;font-size:21px;letter-spacing:-.02em;color:#fff}
-.banner p{margin:0;font-size:14.5px;color:rgba(248,250,252,.82)}
-.banner-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .15s}
+/* Living cost feature banners (TOP 2-col spotlight: Waste + Bag!) */
+.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+@media(max-width:860px){.banner-grid{grid-template-columns:minmax(0,1fr)}}
+.banner{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 22px;box-shadow:var(--sh2)}
+.banner.bag{background:linear-gradient(135deg,#132c29 0%,#1b433e 100%)}
+.banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:7px}
+.banner.bag .b-tag{background:rgba(45,212,191,.18);color:#99f6e4}
+.banner h2{margin:0 0 5px;font-size:20px;letter-spacing:-.02em;color:#fff}
+.banner p{margin:0;font-size:14px;color:rgba(248,250,252,.82);line-height:1.5}
+.banner-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.banner-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;white-space:nowrap;text-decoration:none;transition:background .15s}
 .banner-cta:hover{background:var(--acc-h)}
-.banner-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.banner-chips a{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.11);color:#fff;text-decoration:none}
-.banner-chips a:hover{background:rgba(255,255,255,.22)}
+.banner.bag .banner-cta{background:#0f766e}
+.banner.bag .banner-cta:hover{background:#0d5f59}
+.banner-chips{display:flex;gap:6px;flex-wrap:wrap}
+.banner-chips a{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.banner-chips a:hover{background:rgba(255,255,255,.24)}
 
 /* Trust KPI strip */
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
@@ -203,7 +209,7 @@ footer nav a:hover{color:var(--acc)}
    <small>사장님·알바·직장인 생활 돈 계산기</small>
    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button>
   </div>
-  <nav class="scroll" id="nav"><a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/car-tax/" class="">자동차세</a></nav>
+  <nav class="scroll" id="nav"><a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/bag/" class="waste-pill">종량제봉투</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/car-tax/" class="">자동차세</a></nav>
  </div>
 </header>
 <main class="wrap" id="app"><div class="crumb"><a href="/waste/">대형폐기물 수수료</a> › 세면대</div><h1>세면대 버리는 비용</h1><p class="lead">세면대를 대형폐기물로 버릴 때 내는 수수료를 전국 78개 시군구 기준으로 비교했어요. 지역마다 크기·규격에 따라 다르고, 가장 작은 규격 기준으로 2,000원부터 10,000원까지, 중간값은 3,000원이에요.</p><label>지역 찾기<input id="q" placeholder="예: 청주, 관악구" autocomplete="off"></label><section data-g><table class="tbl"><tr><th>지역 · 규격</th><th>수수료</th></tr><tr data-k="서울특별시강남구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EA%B0%95%EB%82%A8%EA%B5%AC/">서울 강남구</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="서울특별시관악구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EA%B4%80%EC%95%85%EA%B5%AC/">서울 관악구</a><br><small class="cap">세면대 세트 · 세면대</small></td><td>3,000원 ~ 5,000원</td></tr><tr data-k="서울특별시노원구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EB%85%B8%EC%9B%90%EA%B5%AC/">서울 노원구</a><br><small class="cap">하부(배관부) · 상부(물받이)</small></td><td>2,000원 ~ 3,000원</td></tr><tr data-k="서울특별시성북구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EC%84%B1%EB%B6%81%EA%B5%AC/">서울 성북구</a><br><small class="cap">세면대 긴세면대 · 세면대 공통</small></td><td>3,000원 ~ 6,000원</td></tr><tr data-k="서울특별시용산구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EC%9A%A9%EC%82%B0%EA%B5%AC/">서울 용산구</a><br><small class="cap">모든규격</small></td><td>4,000원</td></tr><tr data-k="서울특별시중구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EC%A4%91%EA%B5%AC/">서울 중구</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="서울특별시중랑구"><td><a href="/waste/%EC%84%9C%EC%9A%B8-%EC%A4%91%EB%9E%91%EA%B5%AC/">서울 중랑구</a><br><small class="cap">모든규격</small></td><td>3,500원</td></tr><tr data-k="부산광역시금정구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EA%B8%88%EC%A0%95%EA%B5%AC/">부산 금정구</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="부산광역시동래구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EB%8F%99%EB%9E%98%EA%B5%AC/">부산 동래구</a><br><small class="cap">모든규격</small></td><td>6,000원</td></tr><tr data-k="부산광역시부산진구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC/">부산 부산진구</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="부산광역시북구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EB%B6%81%EA%B5%AC/">부산 북구</a><br><small class="cap">모든 규격</small></td><td>5,000원</td></tr><tr data-k="부산광역시사상구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EC%82%AC%EC%83%81%EA%B5%AC/">부산 사상구</a><br><small class="cap">모든 규격</small></td><td>6,000원</td></tr><tr data-k="부산광역시사하구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EC%82%AC%ED%95%98%EA%B5%AC/">부산 사하구</a><br><small class="cap">모든 규격</small></td><td>5,000원</td></tr><tr data-k="부산광역시연제구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EC%97%B0%EC%A0%9C%EA%B5%AC/">부산 연제구</a><br><small class="cap">모든 규격</small></td><td>5,000원</td></tr><tr data-k="부산광역시영도구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%EC%98%81%EB%8F%84%EA%B5%AC/">부산 영도구</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="부산광역시해운대구"><td><a href="/waste/%EB%B6%80%EC%82%B0-%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC/">부산 해운대구</a><br><small class="cap">모든규격</small></td><td>6,000원</td></tr><tr data-k="대구광역시남구"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EB%82%A8%EA%B5%AC/">대구 남구</a><br><small class="cap">개당</small></td><td>5,000원</td></tr><tr data-k="대구광역시달서구"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EB%8B%AC%EC%84%9C%EA%B5%AC/">대구 달서구</a><br><small class="cap">개당</small></td><td>3,000원</td></tr><tr data-k="대구광역시달성군"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EB%8B%AC%EC%84%B1%EA%B5%B0/">대구 달성군</a><br><small class="cap">개당</small></td><td>3,000원</td></tr><tr data-k="대구광역시동구"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EB%8F%99%EA%B5%AC/">대구 동구</a><br><small class="cap">개당</small></td><td>3,000원</td></tr><tr data-k="대구광역시북구"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EB%B6%81%EA%B5%AC/">대구 북구</a><br><small class="cap">개당</small></td><td>5,000원</td></tr><tr data-k="대구광역시수성구"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EC%88%98%EC%84%B1%EA%B5%AC/">대구 수성구</a><br><small class="cap">개 당</small></td><td>3,000원</td></tr><tr data-k="대구광역시중구"><td><a href="/waste/%EB%8C%80%EA%B5%AC-%EC%A4%91%EA%B5%AC/">대구 중구</a><br><small class="cap">개당</small></td><td>5,000원</td></tr><tr data-k="인천광역시강화군"><td><a href="/waste/%EC%9D%B8%EC%B2%9C-%EA%B0%95%ED%99%94%EA%B5%B0/">인천 강화군</a><br><small class="cap">소 · 대</small></td><td>4,000원 ~ 5,000원</td></tr><tr data-k="인천광역시서해구"><td><a href="/waste/%EC%9D%B8%EC%B2%9C-%EC%84%9C%ED%95%B4%EA%B5%AC/">인천 서해구</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="대전광역시대덕구"><td><a href="/waste/%EB%8C%80%EC%A0%84-%EB%8C%80%EB%8D%95%EA%B5%AC/">대전 대덕구</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="대전광역시동구"><td><a href="/waste/%EB%8C%80%EC%A0%84-%EB%8F%99%EA%B5%AC/">대전 동구</a><br><small class="cap"></small></td><td>3,000원</td></tr><tr data-k="대전광역시서구"><td><a href="/waste/%EB%8C%80%EC%A0%84-%EC%84%9C%EA%B5%AC/">대전 서구</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="대전광역시유성구"><td><a href="/waste/%EB%8C%80%EC%A0%84-%EC%9C%A0%EC%84%B1%EA%B5%AC/">대전 유성구</a><br><small class="cap">모든규격</small></td><td>2,000원</td></tr><tr data-k="대전광역시중구"><td><a href="/waste/%EB%8C%80%EC%A0%84-%EC%A4%91%EA%B5%AC/">대전 중구</a><br><small class="cap"></small></td><td>3,000원</td></tr><tr data-k="울산광역시남구"><td><a href="/waste/%EC%9A%B8%EC%82%B0-%EB%82%A8%EA%B5%AC/">울산 남구</a><br><small class="cap">일반 규격</small></td><td>5,000원</td></tr><tr data-k="울산광역시울주군"><td><a href="/waste/%EC%9A%B8%EC%82%B0-%EC%9A%B8%EC%A3%BC%EA%B5%B0/">울산 울주군</a><br><small class="cap">개당</small></td><td>5,000원</td></tr><tr data-k="울산광역시중구"><td><a href="/waste/%EC%9A%B8%EC%82%B0-%EC%A4%91%EA%B5%AC/">울산 중구</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="경기도고양시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EA%B3%A0%EC%96%91%EC%8B%9C/">경기 고양시</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="경기도광명시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EA%B4%91%EB%AA%85%EC%8B%9C/">경기 광명시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="경기도수원시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%88%98%EC%9B%90%EC%8B%9C/">경기 수원시</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="경기도안산시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%95%88%EC%82%B0%EC%8B%9C/">경기 안산시</a><br><small class="cap">60×90㎝ 미만 · 60×90㎝ 이상</small></td><td>2,000원 ~ 5,000원</td></tr><tr data-k="경기도안성시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%95%88%EC%84%B1%EC%8B%9C/">경기 안성시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="경기도안양시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%95%88%EC%96%91%EC%8B%9C/">경기 안양시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="경기도양주시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%96%91%EC%A3%BC%EC%8B%9C/">경기 양주시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="경기도양평군"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%96%91%ED%8F%89%EA%B5%B0/">경기 양평군</a><br><small class="cap">모든 규격</small></td><td>5,000원</td></tr><tr data-k="경기도여주시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%97%AC%EC%A3%BC%EC%8B%9C/">경기 여주시</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="경기도오산시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%EC%98%A4%EC%82%B0%EC%8B%9C/">경기 오산시</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="경기도파주시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%ED%8C%8C%EC%A3%BC%EC%8B%9C/">경기 파주시</a><br><small class="cap">모든 규격</small></td><td>5,000원</td></tr><tr data-k="경기도평택시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%ED%8F%89%ED%83%9D%EC%8B%9C/">경기 평택시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="경기도화성시"><td><a href="/waste/%EA%B2%BD%EA%B8%B0-%ED%99%94%EC%84%B1%EC%8B%9C/">경기 화성시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="강원특별자치도삼척시"><td><a href="/waste/%EA%B0%95%EC%9B%90-%EC%82%BC%EC%B2%99%EC%8B%9C/">강원 삼척시</a><br><small class="cap"></small></td><td>5,000원</td></tr><tr data-k="강원특별자치도영월군"><td><a href="/waste/%EA%B0%95%EC%9B%90-%EC%98%81%EC%9B%94%EA%B5%B0/">강원 영월군</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="강원특별자치도원주시"><td><a href="/waste/%EA%B0%95%EC%9B%90-%EC%9B%90%EC%A3%BC%EC%8B%9C/">강원 원주시</a><br><small class="cap">모든규격</small></td><td>6,000원</td></tr><tr data-k="강원특별자치도정선군"><td><a href="/waste/%EA%B0%95%EC%9B%90-%EC%A0%95%EC%84%A0%EA%B5%B0/">강원 정선군</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="강원특별자치도평창군"><td><a href="/waste/%EA%B0%95%EC%9B%90-%ED%8F%89%EC%B0%BD%EA%B5%B0/">강원 평창군</a><br><small class="cap"></small></td><td>3,000원</td></tr><tr data-k="강원특별자치도홍천군"><td><a href="/waste/%EA%B0%95%EC%9B%90-%ED%99%8D%EC%B2%9C%EA%B5%B0/">강원 홍천군</a><br><small class="cap"></small></td><td>4,000원 ~ 5,000원</td></tr><tr data-k="강원특별자치도화천군"><td><a href="/waste/%EA%B0%95%EC%9B%90-%ED%99%94%EC%B2%9C%EA%B5%B0/">강원 화천군</a><br><small class="cap">모든 규격</small></td><td>6,000원</td></tr><tr data-k="충청북도진천군"><td><a href="/waste/%EC%B6%A9%EB%B6%81-%EC%A7%84%EC%B2%9C%EA%B5%B0/">충북 진천군</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="충청남도금산군"><td><a href="/waste/%EC%B6%A9%EB%82%A8-%EA%B8%88%EC%82%B0%EA%B5%B0/">충남 금산군</a><br><small class="cap">모든규격</small></td><td>2,000원</td></tr><tr data-k="충청남도당진시"><td><a href="/waste/%EC%B6%A9%EB%82%A8-%EB%8B%B9%EC%A7%84%EC%8B%9C/">충남 당진시</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="충청남도보령시"><td><a href="/waste/%EC%B6%A9%EB%82%A8-%EB%B3%B4%EB%A0%B9%EC%8B%9C/">충남 보령시</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="충청남도예산군"><td><a href="/waste/%EC%B6%A9%EB%82%A8-%EC%98%88%EC%82%B0%EA%B5%B0/">충남 예산군</a><br><small class="cap">모든규격</small></td><td>10,000원</td></tr><tr data-k="충청남도홍성군"><td><a href="/waste/%EC%B6%A9%EB%82%A8-%ED%99%8D%EC%84%B1%EA%B5%B0/">충남 홍성군</a><br><small class="cap">모든규격</small></td><td>10,000원</td></tr><tr data-k="전북특별자치도남원시"><td><a href="/waste/%EC%A0%84%EB%B6%81-%EB%82%A8%EC%9B%90%EC%8B%9C/">전북 남원시</a><br><small class="cap">모든규격</small></td><td>2,500원</td></tr><tr data-k="전북특별자치도임실군"><td><a href="/waste/%EC%A0%84%EB%B6%81-%EC%9E%84%EC%8B%A4%EA%B5%B0/">전북 임실군</a><br><small class="cap">모든 규격</small></td><td>2,000원</td></tr><tr data-k="전남광주통합특별시광산구"><td><a href="/waste/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EA%B4%91%EC%82%B0%EA%B5%AC/">전남광주 광산구</a><br><small class="cap">모 든 규 격</small></td><td>4,000원</td></tr><tr data-k="전남광주통합특별시서구"><td><a href="/waste/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EC%84%9C%EA%B5%AC/">전남광주 서구</a><br><small class="cap">모든규격</small></td><td>4,000원</td></tr><tr data-k="전남광주통합특별시여수시"><td><a href="/waste/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EC%97%AC%EC%88%98%EC%8B%9C/">전남광주 여수시</a><br><small class="cap">모든규격</small></td><td>4,000원</td></tr><tr data-k="전남광주통합특별시장성군"><td><a href="/waste/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EC%9E%A5%EC%84%B1%EA%B5%B0/">전남광주 장성군</a><br><small class="cap">모든 규격</small></td><td>4,000원</td></tr><tr data-k="경상북도경산시"><td><a href="/waste/%EA%B2%BD%EB%B6%81-%EA%B2%BD%EC%82%B0%EC%8B%9C/">경북 경산시</a><br><small class="cap">모든 규격</small></td><td>5,000원</td></tr><tr data-k="경상북도구미시"><td><a href="/waste/%EA%B2%BD%EB%B6%81-%EA%B5%AC%EB%AF%B8%EC%8B%9C/">경북 구미시</a><br><small class="cap">모든규격</small></td><td>3,000원</td></tr><tr data-k="경상북도영덕군"><td><a href="/waste/%EA%B2%BD%EB%B6%81-%EC%98%81%EB%8D%95%EA%B5%B0/">경북 영덕군</a><br><small class="cap"></small></td><td>3,000원</td></tr><tr data-k="경상북도영주시"><td><a href="/waste/%EA%B2%BD%EB%B6%81-%EC%98%81%EC%A3%BC%EC%8B%9C/">경북 영주시</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="경상북도영천시"><td><a href="/waste/%EA%B2%BD%EB%B6%81-%EC%98%81%EC%B2%9C%EC%8B%9C/">경북 영천시</a><br><small class="cap">모든규격</small></td><td>5,000원</td></tr><tr data-k="경상북도울진군"><td><a href="/waste/%EA%B2%BD%EB%B6%81-%EC%9A%B8%EC%A7%84%EA%B5%B0/">경북 울진군</a><br><small class="cap"></small></td><td>3,000원</td></tr><tr data-k="경상남도거창군"><td><a href="/waste/%EA%B2%BD%EB%82%A8-%EA%B1%B0%EC%B0%BD%EA%B5%B0/">경남 거창군</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="경상남도고성군"><td><a href="/waste/%EA%B2%BD%EB%82%A8-%EA%B3%A0%EC%84%B1%EA%B5%B0/">경남 고성군</a><br><small class="cap">개당</small></td><td>3,000원</td></tr><tr data-k="경상남도김해시"><td><a href="/waste/%EA%B2%BD%EB%82%A8-%EA%B9%80%ED%95%B4%EC%8B%9C/">경남 김해시</a><br><small class="cap">모든 규격</small></td><td>2,000원</td></tr><tr data-k="경상남도사천시"><td><a href="/waste/%EA%B2%BD%EB%82%A8-%EC%82%AC%EC%B2%9C%EC%8B%9C/">경남 사천시</a><br><small class="cap">모든규격</small></td><td>2,000원</td></tr><tr data-k="경상남도의령군"><td><a href="/waste/%EA%B2%BD%EB%82%A8-%EC%9D%98%EB%A0%B9%EA%B5%B0/">경남 의령군</a><br><small class="cap">모든 규격</small></td><td>3,000원</td></tr><tr data-k="경상남도합천군"><td><a href="/waste/%EA%B2%BD%EB%82%A8-%ED%95%A9%EC%B2%9C%EA%B5%B0/">경남 합천군</a><br><small class="cap">모든규격</small></td><td>2,000원</td></tr><tr data-k="제주특별자치도서귀포시"><td><a href="/waste/%EC%A0%9C%EC%A3%BC-%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C/">제주 서귀포시</a><br><small class="cap">모든 규격</small></td><td>4,500원</td></tr></table></section><h2>대형폐기물 버리는 순서</h2><ol class="how"><li>구청·시청 홈페이지나 대형폐기물 신고 앱에서 품목을 골라 배출 신고를 해요.</li><li>안내된 수수료를 내면 신고번호(또는 납부필증)가 나와요. 동 주민센터나 판매소에서 스티커를 사는 곳도 있어요.</li><li>신고번호를 종이에 적거나 스티커를 물건에 잘 보이게 붙여요.</li><li>정해진 날짜에 집 앞이나 지정 장소에 내놓으면 수거해 가요.</li></ol><div class="note"><b>무료로 버리는 방법</b> · 냉장고, 세탁기, 에어컨, TV 같은 대형 가전은 <a href="https://15990903.or.kr">폐가전제품 무료 방문수거(1599-0903)</a>를 신청하면 수수료 없이 가져가요. 신청 조건은 해당 사이트에서 확인하세요.</div><h2>다른 품목</h2><div class="chips"><a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a><a href="/waste/item/%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/">매트리스</a><a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a><a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a><a href="/waste/item/%EA%B9%80%EC%B9%98%EB%83%89%EC%9E%A5%EA%B3%A0/">김치냉장고</a><a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a><a href="/waste/item/%EC%97%90%EC%96%B4%EC%BB%A8/">에어컨</a><a href="/waste/item/%ED%85%94%EB%A0%88%EB%B9%84%EC%A0%84/">텔레비전</a><a href="/waste/item/%EC%9E%A5%EB%A1%B1/">장롱</a><a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a><a href="/waste/item/%EC%9D%98%EC%9E%90/">의자</a><a href="/waste/item/%EC%8B%9D%ED%83%81/">식탁</a><a href="/waste/item/%EC%84%9C%EB%9E%8D%EC%9E%A5/">서랍장</a><a href="/waste/item/%ED%99%94%EC%9E%A5%EB%8C%80/">화장대</a><a href="/waste/item/%EC%8B%A0%EB%B0%9C%EC%9E%A5/">신발장</a><a href="/waste/item/%EC%B1%85%EC%9E%A5/">책장</a><a href="/waste/item/%EC%9E%A5%EC%8B%9D%EC%9E%A5/">장식장</a><a href="/waste/item/%ED%94%BC%EC%95%84%EB%85%B8/">피아노</a><a href="/waste/item/%EC%9E%90%EC%A0%84%EA%B1%B0/">자전거</a><a href="/waste/item/%EC%8B%B1%ED%81%AC%EB%8C%80/">싱크대</a><a href="/waste/item/%EC%9A%95%EC%A1%B0/">욕조</a><a href="/waste/item/%EB%B3%80%EA%B8%B0/">변기</a><a href="/waste/item/%EC%88%98%EC%A1%B1%EA%B4%80/">수족관</a><a href="/waste/item/%EC%BB%B4%ED%93%A8%ED%84%B0/">컴퓨터</a><a href="/waste/item/%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0/">공기청정기</a><a href="/waste/item/%EC%84%A0%ED%92%8D%EA%B8%B0/">선풍기</a><a href="/waste/item/%EC%A0%95%EC%88%98%EA%B8%B0/">정수기</a><a href="/waste/item/%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0/">식기세척기</a><a href="/waste/item/%EC%95%88%EB%A7%88%EC%9D%98%EC%9E%90/">안마의자</a><a href="/waste/item/%EC%A0%84%EA%B8%B0%EC%9E%A5%ED%8C%90/">전기장판</a><a href="/waste/item/%EC%9D%B4%EB%B6%88/">이불</a><a href="/waste/item/%EC%9C%A0%EB%AA%A8%EC%B0%A8/">유모차</a><a href="/waste/item/%EA%B1%B0%EC%9A%B8/">거울</a><a href="/waste/item/%EC%9A%B4%EB%8F%99%EA%B8%B0%EA%B5%AC/">운동기구</a><a href="/waste/item/%EB%9F%AC%EB%8B%9D%EB%A8%B8%EC%8B%A0/">러닝머신</a><a href="/waste/item/%EA%B0%80%EC%8A%A4%EC%98%A4%EB%B8%90%EB%A0%88%EC%9D%B8%EC%A7%80/">가스오븐레인지</a><a href="/waste/item/%EC%B9%B4%ED%8E%AB/">카펫</a><a href="/waste/item/%ED%95%AD%EC%95%84%EB%A6%AC/">항아리</a><a href="/waste/item/%ED%99%94%EB%B6%84/">화분</a></div><p class="cap">출처: 공공데이터포털 「전국대형폐기물수거수수료정보표준데이터」. 자료를 낸 시군구만 나와요. 수수료는 바뀔 수 있으니 신고할 때 구청·시청 안내를 꼭 확인하세요.</p><script>(()=>{const q=document.getElementById("q");if(!q)return;q.addEventListener("input",()=>{const v=q.value.replace(/\s/g,"");document.querySelectorAll("[data-k]").forEach(e=>{e.hidden=v&&!e.dataset.k.includes(v)});document.querySelectorAll("[data-g]").forEach(g=>{g.hidden=!g.querySelector("[data-k]:not([hidden])")})})})()</script></main>
@@ -522,10 +528,11 @@ const updateMoneyHints=()=>{
 const calc=()=>{if(!cur)return;updateMoneyHints();const [big,body]=cur.run();$('rbig').innerHTML=big;$('rbody').innerHTML=body};
 const S=window.STATIC,U=id=>S?(id?'/'+id+'/':'/'):'#'+(id||'home');
 const WP=document.body.dataset.page==='waste';
+const BP=document.body.dataset.page==='bag';
 const nav=()=>{
   $('logo').href=U();
   const items=C.map(c=>{const short=c.name.replace(' 계산기','');return `<a href="${U(c.id)}" class="${cur===c?'on':''}">${NAV_SHORT[short]||short}</a>`}).join('');
-  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a>`+items;
+  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP&&!BP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a><a href="/bag/" class="waste-pill${BP?' on':''}">종량제봉투</a>`+items;
 };
 
 const cardHtml=c=>`<a class="card" href="${U(c.id)}" data-cat="${c.cat}" data-kw="${(c.name+c.vol+c.desc+CAT_LABEL[c.cat]).replace(/\s/g,'')}"><div class="card-top"><em>${c.vol}</em>${c.isNew?'<span class="new-tag">NEW</span>':''}</div><b>${c.name}</b><span>${c.desc}</span><span class="go-arw">바로 계산 →</span></a>`;
@@ -542,13 +549,18 @@ function bindHome(){
       el.hidden=!(okCat&&okQ);
       if(!el.hidden)vis++;
     });
-    // Also match bulky waste keywords / items!
+    // Also match bulky waste & trash bag keywords / items!
     let matchedWaste=false;
     if(wHit){
       if(q){
         const hitItem=WASTE_ITEMS.find(([,kws])=>kws.some(k=>k.includes(q)||q.includes(k)));
         const isWasteKw=['폐기물','대형폐기물','스티커','버리','수거','가구','가전'].some(k=>k.includes(q)||q.includes(k));
-        if(hitItem){
+        const isBagKw=['종량제','봉투','쓰레기봉투','쓰레기','음식물','마대','재사용','20l','10l','50l','75l','5l','20리터','10리터','50리터'].some(k=>k.includes(q)||q.includes(k));
+        if(isBagKw){
+          matchedWaste=true;
+          wHit.hidden=false;
+          wHit.innerHTML=`<div><b>전국 230개 시군구 종량제봉투 가격 조회</b><span>생활쓰레기·음식물·재사용 봉투 5L·10L·20L·50L 지역별 비교</span></div><a href="/bag/">우리 동네 봉투 가격 →</a>`;
+        }else if(hitItem){
           matchedWaste=true;
           wHit.hidden=false;
           wHit.innerHTML=`<div><b>"${hitItem[0]}" 버리는 비용 바로 보기</b><span>전국 시군구별 대형폐기물 스티커 가격 비교</span></div><a href="/waste/item/${encodeURIComponent(hitItem[0])}/">${hitItem[0]} 수수료 보기 →</a>`;
@@ -582,34 +594,52 @@ function route(){
   <section class="hero-box">
    <span class="hero-kicker">2027 최저시급 10,700원 · 최신 요율 반영</span>
    <h1>돈 계산, 숫자만 넣으면 바로 끝</h1>
-   <p class="lead">퇴직금·실업급여·취득세·전기요금 등 생활 계산기 ${C.length}종과 전국 143개 시군구 대형폐기물 수수료를 무료로 바로 계산해요.</p>
+   <p class="lead">퇴직금·실업급여·취득세·전기요금·물타기 등 생활 계산기 ${C.length}종과 전국 대형폐기물·종량제봉투 가격을 무료로 바로 조회해요.</p>
    <div class="search-wrap">
     <span class="search-ico" aria-hidden="true">⌕</span>
-    <input id="homeQ" type="search" placeholder="계산기 또는 폐기물 품목 검색 (예: 퇴직금, 취득세, 침대, 냉장고)" autocomplete="off" aria-label="계산기 및 폐기물 검색">
+    <input id="homeQ" type="search" placeholder="계산기 · 폐기물 · 종량제봉투 검색 (예: 퇴직금, 물타기, 침대, 20L)" autocomplete="off" aria-label="계산기 및 생활 비용 검색">
    </div>
-   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a>${quick.map(c=>`<a href="${U(c.id)}">${c.name.replace(' 계산기','')}</a>`).join('')}</div>
+   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a><a href="/bag/">종량제봉투</a>${quick.map(c=>`<a href="${U(c.id)}">${NAV_SHORT[c.name.replace(' 계산기','')]||c.name.replace(' 계산기','')}</a>`).join('')}</div>
   </section>
   <div class="waste-hit" id="wasteHit" hidden></div>
-  <section class="banner" aria-label="대형폐기물 수수료 조회">
-   <div>
-    <span class="b-tag">인기 생활 조회 · 전국 143개 시군구 · 품목 40개 비교</span>
-    <h2>대형폐기물 수수료(스티커 가격) 조회</h2>
-    <p>침대·소파·매트리스·냉장고 버릴 때 드는 지역별 비용과 무료 방문수거 방법까지 한 번에 확인하세요.</p>
-    <div class="banner-chips">
-     <a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a>
-     <a href="/waste/item/%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/">매트리스</a>
-     <a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a>
-     <a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a>
-     <a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a>
-     <a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a>
+  <div class="banner-grid">
+   <section class="banner" aria-label="대형폐기물 수수료 조회">
+    <div>
+     <span class="b-tag">전국 143개 시군구 · 품목 40개</span>
+     <h2>대형폐기물 수수료(스티커) 조회</h2>
+     <p>침대·소파·냉장고 버릴 때 드는 지역별 비용과 무료 방문수거 방법을 확인하세요.</p>
     </div>
-   </div>
-   <a class="banner-cta" href="/waste/">우리 동네 조회 →</a>
-  </section>
+    <div class="banner-foot">
+     <div class="banner-chips">
+      <a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a>
+      <a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a>
+      <a href="/waste/item/%EB%83%89%EC%9E%A5%EA%B3%A0/">냉장고</a>
+      <a href="/waste/item/%EC%84%B8%ED%83%81%EA%B8%B0/">세탁기</a>
+     </div>
+     <a class="banner-cta" href="/waste/">지역 조회 →</a>
+    </div>
+   </section>
+   <section class="banner bag" aria-label="전국 종량제봉투 가격 조회">
+    <div>
+     <span class="b-tag">신규 · 전국 230개 시군구</span>
+     <h2>종량제봉투 가격 조회</h2>
+     <p>우리 동네 생활쓰레기·음식물·재사용 봉투 5L·10L·20L·50L 가격을 한눈에 비교해요.</p>
+    </div>
+    <div class="banner-foot">
+     <div class="banner-chips">
+      <a href="/bag/size/20l/">20L</a>
+      <a href="/bag/size/10l/">10L</a>
+      <a href="/bag/size/50l/">50L</a>
+      <a href="/bag/size/food-2l/">음식물 2L</a>
+     </div>
+     <a class="banner-cta" href="/bag/">지역 조회 →</a>
+    </div>
+   </section>
+  </div>
   <div class="trust">
-   <div><b>${C.length}종</b><span>생활·세금·급여 계산기</span></div>
+   <div><b>${C.length}종</b><span>생활·세금·투자 계산기</span></div>
+   <div><b>230개 지역</b><span>종량제봉투 가격 조회</span></div>
    <div><b>143개 지역</b><span>대형폐기물 수수료 조회</span></div>
-   <div><b>2027 요율</b><span>정부 고시·공식 출처 기준</span></div>
    <div><b>저장 없음</b><span>내 기기 안에서만 계산</span></div>
   </div>
   <div class="tabs" id="catTabs" role="tablist">${tabsHtml}</div>
