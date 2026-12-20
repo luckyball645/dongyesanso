@@ -53,6 +53,7 @@ urls=[page(*p) for p in pages]+[page(k,v[1]+' | 돈계산소',v[1],v[2]) for k,v
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 open(os.path.join(OUT,'CNAME'),'w',encoding='utf-8').write('dongyesanso.com\n')
+open(os.path.join(OUT,'ads.txt'),'w',encoding='utf-8').write('google.com, pub-1072332630095582, DIRECT, f08c47fec0942fa0\n')
 print(len(urls),'pages',f'(FAQ schema: {len(FAQS)} calcs)')
 # 대형폐기물(/waste/) 및 종량제봉투(/bag/) 페이지도 같이 만들고 sitemap에 넣기
 import subprocess,sys
