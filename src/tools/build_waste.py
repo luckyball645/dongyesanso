@@ -66,6 +66,23 @@ def rng(fees):
 tpl = open(SRC, encoding='utf-8').read()
 
 
+def build_nav_html():
+    # 원본 파일에서 계산기 목록과 짧은 메뉴 이름을 읽어 상단 메뉴를 미리 만든다
+    short_map = {}
+    m = re.search(r"const NAV_SHORT=\{([^}]*)\}", tpl)
+    if m:
+        short_map = dict(re.findall(r"'([^']+)':'([^']+)'", m.group(1)))
+    calcs = re.findall(r"\{id:'([a-z\-]+)',name:'([^']+)',vol:'[^']*',desc:'([^']+)'", tpl)
+    items = ''.join(
+        f'<a href="/{cid}/" class="">{E(short_map.get(cname.replace(" 계산기", ""), cname.replace(" 계산기", "")))}</a>'
+        for cid, cname, _ in calcs
+    )
+    return '<a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/bag/" class="waste-pill">종량제봉투</a>' + items
+
+
+NAV_HTML = build_nav_html()
+
+
 def page(path, title, desc, body):
     crumbs = [{"@type": "ListItem", "position": 1, "name": "돈계산소", "item": f"{DOM}/"},
               {"@type": "ListItem", "position": 2, "name": "대형폐기물 수수료", "item": f"{DOM}/waste/"}]
@@ -85,6 +102,8 @@ def page(path, title, desc, body):
         f'#q{{max-width:420px}}</style>', 1)
     t = re.sub(r'<meta name="claude:search"[^>]*>\n', '', t)
     t = t.replace('<body>', '<body data-page="waste">', 1)
+    t = t.replace('<a class="logo" href="./" id="logo">', '<a class="logo" href="/" id="logo">', 1)
+    t = t.replace('<nav class="scroll" id="nav"></nav>', f'<nav class="scroll" id="nav">{NAV_HTML}</nav>', 1)
     t = t.replace('<main class="wrap" id="app"></main>', f'<main class="wrap" id="app">{body}</main>')
     t = t.replace(' · 미리보기 버전', '')
     t = t.replace('<p>요율 기준일:', '<nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a></nav><p>요율 기준일:')
