@@ -629,8 +629,52 @@ const C=[
   return[W(tot)+' /년',rows([['자동차세',W(base)],['차령 경감',e?'해당 없음':Math.round(cut*100)+'% ('+age+'년차)'],['경감 후 자동차세',W(tax)],['지방교육세 30%',W(edu)],['1년 합계',W(tot),1],['1월 연납 시 할인 (약 4.6%)','− '+W(y)],['1월 연납 금액',W(tot-y)]])+'<div class="note">비영업용 승용차 기준이에요. 1월 연납 할인율(시행령상 5%를 남은 기간만큼)은 법령 개정에 따라 바뀔 수 있어요.</div>']},
  how:['cc당 세액: 1,000cc 이하 80원, 1,600cc 이하 140원, 초과 200원','3년차부터 해마다 5%씩 경감, 최대 50%','지방교육세는 자동차세의 30%','전기차는 연 10만 원 + 교육세 3만 원','지방세법 제127조, 제128조'],
  ex:"예를 들어 1,998cc 승용차는 cc당 200원을 곱한 399,600원이 자동차세예요. 지방교육세 30%인 119,880원을 더하면 경감 전 약 519,480원입니다. 차령 3년차부터 해마다 5%씩, 최대 50%까지 경감돼요.",src:"행정안전부·지방세법 제127조, 위택스 (2026-12-27 확인, wetax.go.kr)",
- faq:[['자동차세 1월 연납 신청은 어디서 하나요?','매년 1월 위택스(서울은 이택스) 홈페이지·앱 또는 시군구청 세무과에서 신청하고 납부하면 1년 치 세액에서 공제를 받아요.'],['연납한 뒤 차를 팔면 남은 세금은 돌려받나요?','네. 소유권 이전일 이후 남은 일수만큼 계산해 환급받을 수 있어요.']]}
+ faq:[['자동차세 1월 연납 신청은 어디서 하나요?','매년 1월 위택스(서울은 이택스) 홈페이지·앱 또는 시군구청 세무과에서 신청하고 납부하면 1년 치 세액에서 공제를 받아요.'],['연납한 뒤 차를 팔면 남은 세금은 돌려받나요?','네. 소유권 이전일 이후 남은 일수만큼 계산해 환급받을 수 있어요.']]},
+{id:'english-address',name:'영문 주소 변환기',vol:'해외직구·해외배송',desc:'한글 주소를 동·호수까지 영문으로 바꾸고 칸별 복사',cat:'life',isNew:1,
+ form:()=>`<label>우편번호<input id="ea0" inputmode="numeric" value="06164" placeholder="예: 06164"></label><label>기본주소 (한글)<input id="ea1" value="서울특별시 강남구 테헤란로 123" placeholder="예: 경기도 성남시 분당구 판교역로 166"></label><div class="row2"><label>동<input id="ea2" value="101" placeholder="예: 101"></label><label>호<input id="ea3" value="1203" placeholder="예: 1203"></label></div><label>건물명·상세주소 (선택)<input id="ea4" value="" placeholder="예: 행복아파트"></label><p class="cap">공식 영문주소는 행정안전부 주소정보누리집(juso.go.kr)에서 확인할 수 있어요. 이 변환기는 동·호수까지 붙여 해외직구 입력 칸에 맞게 나눠 드려요.</p>`,
+ init(){const b=$('rbody');if(b&&!b.dataset.ea){b.dataset.ea=1;b.addEventListener('click',e=>{const btn=e.target.closest('button[data-copy]');if(!btn)return;navigator.clipboard?.writeText(btn.dataset.copy).then(()=>{btn.textContent='복사됨 ✓';setTimeout(()=>btn.textContent='복사',1500)}).catch(()=>{})})}},
+ run(){
+  const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const CHO=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const JUNG=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const JONG=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const rom=w=>[...w].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;return CHO[Math.floor(c/588)]+JUNG[Math.floor(c%588/28)]+JONG[c%28]}).join('');
+  const cap=w=>w?w[0].toUpperCase()+w.slice(1):w;
+  const PLACE={'센텀중앙로':'Centumjungang-ro','월드컵로':'Worldcup-ro','서울특별시':'Seoul','부산광역시':'Busan','대구광역시':'Daegu','인천광역시':'Incheon','광주광역시':'Gwangju','대전광역시':'Daejeon','울산광역시':'Ulsan','세종특별자치시':'Sejong-si','경기도':'Gyeonggi-do','강원특별자치도':'Gangwon-do','강원도':'Gangwon-do','충청북도':'Chungcheongbuk-do','충청남도':'Chungcheongnam-do','전북특별자치도':'Jeonbuk-do','전라북도':'Jeollabuk-do','전라남도':'Jeollanam-do','경상북도':'Gyeongsangbuk-do','경상남도':'Gyeongsangnam-do','제주특별자치도':'Jeju-do','제주도':'Jeju-do'};
+  const SUF=[['특별자치시','-si'],['특별자치도','-do'],['특별시',''],['광역시',''],['대로','-daero'],['번길','beon-gil'],['로','-ro'],['길','-gil'],['동','-dong'],['읍','-eup'],['면','-myeon'],['리','-ri'],['구','-gu'],['시','-si'],['군','-gun'],['도','-do']];
+  const convTok=t=>{
+    if(PLACE[t])return PLACE[t];
+    const m=t.match(/^([가-힣]+?)(\d+(?:-\d+)?)(번길|로|길)?$/);
+    if(m&&m[3])return cap(rom(m[1]))+m[2]+(m[3]==='번길'?'beon-gil':'-'+rom(m[3]));
+    for(const [suf,en] of SUF){if(t.length>suf.length&&t.endsWith(suf))return cap(rom(t.slice(0,-suf.length)))+en}
+    return cap(rom(t));
+  };
+  const zip=$('ea0').value.trim(),addr=$('ea1').value.trim(),dong=$('ea2').value.trim(),ho=$('ea3').value.trim(),bld=$('ea4').value.trim();
+  if(!addr)return['기본주소를 입력해 주세요','<div class="note">예: 서울특별시 강남구 테헤란로 123</div>'];
+  const toks=addr.split(/\s+/).filter(Boolean);
+  let state='',city='',gu='',rest=[];
+  toks.forEach((t,i)=>{
+    if(i===0&&(PLACE[t]||/(특별시|광역시|특별자치시|특별자치도|도)$/.test(t))){state=convTok(t);if(/특별시|광역시|특별자치시/.test(t))city=state.replace(/-si$/,'')}
+    else if(!gu&&rest.length===0&&/구$/.test(t)&&!/^\d/.test(t)){gu=convTok(t)}
+    else if(!city&&rest.length===0&&/(시|군)$/.test(t)&&!/^\d/.test(t)){city=convTok(t).replace(/-(si|gun)$/,'')}
+    else rest.push(/^\d+(-\d+)?$/.test(t)?t:convTok(t));
+  });
+  if(!city)city=state.replace(/-(si|do)$/,'');
+  const numTok=rest.length&&/^\d+(-\d+)?$/.test(rest[rest.length-1])?rest.pop():'';
+  const road=[rest.join(' '),gu].filter(Boolean).join(', ');
+  const detail=[ho?ho+'-ho':'',dong?dong+'-dong':''].filter(Boolean).join(', ');
+  const line1=[detail,numTok,road].filter(Boolean).join(detail||numTok?', ':' ');
+  const line2=bld?cap(rom(bld.replace(/아파트$/,' Apt').replace(/오피스텔$/,' Officetel').replace(/빌라$/,' Villa'))):'';
+  const full=[line1,line2,city,state,zip,'South Korea'].filter(Boolean).join(', ');
+  const fields=[['Address 1',line1],['Address 2',line2||'(없음)'],['City',city],['State / Province',state],['ZIP / Postal Code',zip],['Country','South Korea'],['전체 주소 (한 줄)',full]];
+  const trs=fields.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td><td><button type="button" class="copy-btn" data-copy="${esc(v==='(없음)'?'':v)}">복사</button></td></tr>`).join('');
+  return[esc(full),'<table>'+trs+'</table><div class="note">해외직구 사이트 입력 칸에 위 순서대로 복사해 넣으면 돼요. 동·호수는 Address 1 맨 앞에 붙였어요. 공식 영문주소 표기와 다를 수 있으니, 중요한 서류는 <a href="https://www.juso.go.kr" target="_blank" rel="noopener">주소정보누리집(juso.go.kr)</a>에서 한 번 더 확인하세요.</div>'];
+ },
+ how:['한글 주소를 국어의 로마자 표기법에 따라 영문으로 바꿔요','동·호수는 101-dong, 1203-ho처럼 붙여 Address 1 맨 앞에 넣어요','해외직구 입력 칸(Address 1·2, City, State, ZIP)에 맞게 나눠서 복사 버튼을 드려요','<a href="/guide/english-address-howto/">영문 주소 쓰는 법 안내 글 보기</a>'],
+ ex:"예를 들어 서울특별시 강남구 테헤란로 123, 101동 1203호는 1203-ho, 101-dong, 123, Teheran-ro, Gangnam-gu, Seoul, 06164, South Korea가 돼요. 해외 사이트에서는 Address 1에 동·호수와 도로명까지, City에 Seoul, ZIP에 우편번호를 넣으면 됩니다.",src:"행정안전부 주소정보누리집(juso.go.kr) 영문주소 표기 방식 참고 (2026-12-27 확인)",
+ faq:[['아파트 동·호수는 영문으로 어떻게 쓰나요?','101동 1203호는 101-dong, 1203-ho로 써요. 해외직구에서는 Address 1 맨 앞에 1203-ho, 101-dong처럼 호수부터 쓰는 방식이 널리 쓰여요.'],['City와 State 칸에는 뭘 넣나요?','City에는 시·군 이름(예: Seongnam), State/Province에는 도 이름(예: Gyeonggi-do)을 넣어요. 서울·부산 같은 광역시는 City와 State에 같은 이름을 넣으면 돼요.'],['우편번호는 꼭 넣어야 하나요?','네. 해외 배송에서는 우편번호가 배송 지역을 정하는 핵심 정보라서, 5자리 우편번호를 ZIP/Postal Code 칸에 꼭 넣어야 해요.'],['공식 영문주소와 다를 수 있나요?','도로명 영문 표기는 공식 주소 데이터와 다를 수 있어요. 여권·계약서 같은 중요한 서류는 주소정보누리집(juso.go.kr)에서 공식 영문주소를 확인하세요.']]}
 ];
+
 
 let cur=null;
 const updateMoneyHints=()=>{
