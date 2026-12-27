@@ -74,6 +74,7 @@ HOW = ('<section class="how-box"><h2>종량제봉투 이용 안내</h2><ul class
 tpl = open(SRC, encoding='utf-8').read()
 # 지역별 데이터 페이지는 애드센스 코드 제거 (자동 갱신 때 되살아나지 않게 원본에서 제거)
 tpl = re.sub(r'<script async src=\"https://pagead2\.googlesyndication\.com[^\"]*\"[^>]*></script>\n?', '', tpl)
+tpl = tpl.replace('<div class="ad">${S?\'\':\'광고 자리 (애드센스 승인 후)\'}</div>', '')
 
 
 def build_nav_html():
