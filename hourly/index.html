@@ -71,7 +71,7 @@ nav.scroll a.guide-pill:hover,nav.scroll a.guide-pill.on{background:var(--acc);c
 @media(max-width:720px){nav.scroll{padding:0 0 10px}}
 
 /* Main */
-main{padding:18px 0 44px}
+main.wrap{padding-top:20px;padding-bottom:44px}
 h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 7px;letter-spacing:-.03em;word-break:keep-all}
 h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .lead{color:var(--mute);max-width:64ch;margin:0 0 14px;font-size:16px;word-break:keep-all}
@@ -120,9 +120,9 @@ h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
 .page .tbl-wrap table{margin-top:0}
 @media(max-width:720px){
-  table{min-width:640px}
+  table{min-width:0}
+  .tbl-wrap table{min-width:520px}
   #rbody{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  body[data-page="english-address"] #rbody table{min-width:0}
 }
 /* Trust KPI strip */
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
