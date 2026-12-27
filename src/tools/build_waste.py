@@ -64,6 +64,8 @@ def rng(fees):
 
 
 tpl = open(SRC, encoding='utf-8').read()
+# 지역별 데이터 페이지는 애드센스 코드 제거 (자동 갱신 때 되살아나지 않게 원본에서 제거)
+tpl = re.sub(r'<script async src=\"https://pagead2\.googlesyndication\.com[^\"]*\"[^>]*></script>\n?', '', tpl)
 
 
 def build_nav_html():
@@ -106,7 +108,7 @@ def page(path, title, desc, body):
     t = t.replace('<nav class="scroll" id="nav"></nav>', f'<nav class="scroll" id="nav">{NAV_HTML}</nav>', 1)
     t = t.replace('<main class="wrap" id="app"></main>', f'<main class="wrap" id="app">{body}</main>')
     t = t.replace(' · 미리보기 버전', '')
-    t = t.replace('<p>요율 기준일:', '<nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a></nav><p>요율 기준일:')
+    t = t.replace('<p>요율 기준일:', '<nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a></nav><p>요율 기준일:')
     d = os.path.join(OUT, *path.strip('/').split('/'))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(t)
