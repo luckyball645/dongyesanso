@@ -77,17 +77,17 @@ tpl = re.sub(r'<script async src=\"https://pagead2\.googlesyndication\.com[^\"]*
 
 
 def build_nav_html():
-    # 원본 파일에서 계산기 목록과 짧은 메뉴 이름을 읽어 상단 메뉴를 미리 만든다
-    short_map = {}
-    m = re.search(r"const NAV_SHORT=\{([^}]*)\}", tpl)
-    if m:
-        short_map = dict(re.findall(r"'([^']+)':'([^']+)'", m.group(1)))
-    calcs = re.findall(r"\{id:'([a-z\-]+)',name:'([^']+)',vol:'[^']*',desc:'([^']+)'", tpl)
-    items = ''.join(
-        f'<a href="/{cid}/" class="">{E(short_map.get(cname.replace(" 계산기", ""), cname.replace(" 계산기", "")))}</a>'
-        for cid, cname, _ in calcs
+    # 대표 메뉴 8개를 한 줄로 미리 채워 넣는다 (원본 index.html과 동일 구성)
+    return (
+        '<a href="/" class="">전체</a>'
+        '<a href="/waste/" class="waste-pill">대형폐기물</a>'
+        '<a href="/bag/" class="waste-pill on">종량제봉투</a>'
+        '<a href="/guide/" class="guide-pill">안내 글</a>'
+        '<a href="/english-address/" class="">영문 주소</a>'
+        '<a href="/severance/" class="">퇴직금</a>'
+        '<a href="/unemployment/" class="">실업급여</a>'
+        '<a href="/acquisition-tax/" class="">취득세</a>'
     )
-    return '<a href="/" class="">전체</a><a href="/waste/" class="waste-pill">대형폐기물</a><a href="/bag/" class="waste-pill on">종량제봉투</a>' + items
 
 
 NAV_HTML = build_nav_html()

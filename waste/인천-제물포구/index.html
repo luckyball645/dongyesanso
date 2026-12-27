@@ -16,7 +16,6 @@
 <style>.tbl td:nth-child(2){color:var(--mute);font-size:14px}.tbl th{font-size:13px;color:var(--mute)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.chips a{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:14px;text-decoration:none}.chips a:hover{border-color:var(--acc)}.crumb{font-size:14px;color:var(--mute);margin-bottom:8px}.crumb a{color:var(--mute)}#q{max-width:420px}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1072332630095582" crossorigin="anonymous"></script>
 <style>
 :root{
   color-scheme:light dark;
@@ -56,28 +55,30 @@ header{background:var(--head);color:var(--head-ink);border-bottom:1px solid rgba
 .theme-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#f3f4f6;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s}
 .theme-btn:hover{background:rgba(255,255,255,.16)}
 
-/* Navigation: desktop wraps cleanly with ZERO clipping; mobile scrolls smoothly with hint */
-nav.scroll{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px}
+/* Navigation: slim 1-row top menu (8 core items); mobile scrolls smoothly */
+nav.scroll{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 11px}
 nav.scroll a{flex:none;text-decoration:none;padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:600;color:rgba(246,245,242,.82);background:rgba(255,255,255,.05);transition:background .15s,color .15s;white-space:nowrap}
 nav.scroll a:hover{background:rgba(255,255,255,.15);color:#fff}
 nav.scroll a.on{background:var(--acc);color:#fff}
 nav.scroll a.waste-pill{background:rgba(253,230,138,.14);color:#fde68a;border:1px solid rgba(253,230,138,.28)}
 nav.scroll a.waste-pill:hover,nav.scroll a.waste-pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+nav.scroll a.guide-pill{background:rgba(147,197,253,.14);color:#bfdbfe;border:1px solid rgba(147,197,253,.28)}
+nav.scroll a.guide-pill:hover,nav.scroll a.guide-pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 @media(max-width:720px){
-  nav.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;-webkit-overflow-scrolling:touch}
+  nav.scroll{flex-wrap:nowrap;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;-webkit-overflow-scrolling:touch}
 }
 
 /* Main */
-main{padding:26px 0 56px}
-h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 10px;letter-spacing:-.03em;word-break:keep-all}
+main{padding:18px 0 44px}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 7px;letter-spacing:-.03em;word-break:keep-all}
 h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
-.lead{color:var(--mute);max-width:64ch;margin:0 0 22px;font-size:16px;word-break:keep-all}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 14px;font-size:16px;word-break:keep-all}
 
 /* Home Hero */
-.hero-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.6vw,32px);box-shadow:var(--sh);margin-bottom:16px;position:relative;overflow:hidden}
+.hero-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,22px);box-shadow:var(--sh);margin-bottom:12px;position:relative;overflow:hidden}
 .hero-box::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%);pointer-events:none}
-.hero-kicker{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--acc);background:var(--acc2);padding:5px 12px;border-radius:999px;margin-bottom:12px}
-.search-wrap{position:relative;max-width:580px;margin:16px 0 12px}
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--acc);background:var(--acc2);padding:5px 12px;border-radius:999px;margin-bottom:8px}
+.search-wrap{position:relative;max-width:580px;margin:12px 0 10px}
 .search-wrap input{margin:0;padding:13px 16px 13px 44px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);font-size:16px;min-height:50px}
 .search-wrap input:focus{background:var(--panel);border-color:var(--acc);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 14%,transparent)}
 .search-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none;font-size:17px}
@@ -91,9 +92,9 @@ h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .waste-hit a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--ok);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 
 /* Living cost feature banners (TOP 2-col spotlight: Waste + Bag!) */
-.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
 @media(max-width:860px){.banner-grid{grid-template-columns:minmax(0,1fr)}}
-.banner{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:20px 22px;box-shadow:var(--sh2)}
+.banner{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:linear-gradient(135deg,var(--head) 0%,#232b42 100%);color:#f8fafc;border-radius:18px;padding:15px 18px;box-shadow:var(--sh2)}
 .banner.bag{background:linear-gradient(135deg,#132c29 0%,#1b433e 100%)}
 .banner .b-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(253,230,138,.16);color:#fde68a;padding:3px 10px;border-radius:999px;margin-bottom:7px}
 .banner.bag .b-tag{background:rgba(45,212,191,.18);color:#99f6e4}
@@ -109,14 +110,14 @@ h2{font-size:20px;line-height:1.3;margin:32px 0 14px;letter-spacing:-.02em}
 .banner-chips a:hover{background:rgba(255,255,255,.24)}
 
 /* Trust KPI strip */
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
 @media(max-width:760px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .trust div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;gap:2px}
 .trust b{font-size:16.5px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .trust span{font-size:12.5px;color:var(--mute)}
 
 /* Category filter tabs */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .tabs button{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
 .tabs button:hover{border-color:var(--ink)}
 .tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -171,8 +172,15 @@ tr.sum td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0;paddin
 .note{background:var(--bg);border-left:3.5px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px;margin-top:14px;color:var(--ink);line-height:1.55}
 .how-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:24px}
 .how-box h2{margin:0 0 10px;font-size:18px}
+.how-box p{font-size:15px;line-height:1.75;color:var(--ink);margin:0 0 10px;word-break:keep-all}
+.how-box p.cap{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.55}
 .how{font-size:15px;color:var(--mute);max-width:74ch;margin:0;padding-left:20px}
 .how li{margin:6px 0}
+#rbody{overflow-x:auto}
+body[data-page="english-address"] .big{font-size:clamp(17px,3.6vw,22px);line-height:1.4;font-weight:700;word-break:break-word}
+body[data-page="english-address"] #rbody table td:nth-child(1){white-space:nowrap;color:var(--mute);font-size:13px;font-weight:700;width:1%}
+body[data-page="english-address"] #rbody table td:nth-child(2){word-break:break-word;white-space:normal;font-size:14.5px;line-height:1.45}
+body[data-page="english-address"] #rbody table td:last-child{width:1%;padding-left:8px}
 .faq-list{display:grid;gap:10px;margin-top:12px}
 .faq-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .faq-item summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -180,12 +188,23 @@ tr.sum td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0;paddin
 .faq-item summary::after{content:"+";font-size:18px;font-weight:700;color:var(--mute);flex:none}
 .faq-item[open] summary::after{content:"−";color:var(--acc)}
 .faq-item p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.6}
-.ad{border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:13px;text-align:center;padding:22px;margin:22px 0}
+.ad{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--mute);font-size:13px;text-align:center;padding:14px;margin:24px 0}
+.guide-sec{margin:28px 0 6px}
+.guide-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.guide-head h2{margin:0}
+.guide-head a{font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
+.guide-head a:hover{text-decoration:underline}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.guide-grid{grid-template-columns:minmax(0,1fr)}}
+.guide-card{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
+.guide-card:hover{border-color:var(--acc);transform:translateY(-1px)}
+.guide-card b{font-size:15px;font-weight:700;line-height:1.4;word-break:keep-all}
+.guide-card em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:999px;white-space:nowrap}
 .seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .seg button{font:inherit;font-size:14.5px;font-weight:600;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;flex:1 1 auto;transition:all .15s}
 .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [hidden],.ad:empty{display:none!important}
-.page{max-width:72ch;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--sh)}.page h2{font-size:18px;margin-top:22px}
+.page{max-width:72ch;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--sh)}.page h2{font-size:18px;margin-top:22px}.page p{font-size:15.5px;line-height:1.8;margin:0 0 14px;word-break:keep-all}.page p.cap{font-size:13px;color:var(--mute);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.page a{color:var(--acc);font-weight:700;text-decoration:none}.page a:hover{text-decoration:underline}.page ul{margin:12px 0;padding-left:20px}.page li{margin:8px 0}.page li a{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}.page li a:hover{color:var(--acc);border-color:var(--acc);text-decoration:none}
 
 /* Footer */
 footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 42px;font-size:13.5px;color:var(--mute)}
@@ -198,6 +217,18 @@ footer nav a:hover{color:var(--acc)}
   .wrap{padding:0 16px}
   .top small{display:none}
   .box{padding:18px}
+  .how-box{padding:16px;margin-top:16px}
+  .how-box h2{font-size:17px}
+  .how,.how-box p{font-size:14.5px;line-height:1.7}
+  .page{padding:18px 16px;border-radius:14px}
+  .page p{font-size:15px;line-height:1.75}
+  body[data-page="english-address"] #rbody table,
+  body[data-page="english-address"] #rbody tbody{display:block;width:100%}
+  body[data-page="english-address"] #rbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+  body[data-page="english-address"] #rbody td{border:0;padding:0;text-align:left!important}
+  body[data-page="english-address"] #rbody td:nth-child(1){grid-column:1 / -1;font-size:12px;width:auto}
+  body[data-page="english-address"] #rbody td:nth-child(2){grid-column:1;font-size:14.5px;font-weight:600;width:auto}
+  body[data-page="english-address"] #rbody td:nth-child(3){grid-column:2;justify-self:end;width:auto;padding-left:0}
 }
 </style>
 </head>
@@ -210,14 +241,14 @@ footer nav a:hover{color:var(--acc)}
    <small>사장님·알바·직장인 생활 돈 계산기</small>
    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button>
   </div>
-  <nav class="scroll" id="nav"><a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/bag/" class="waste-pill">종량제봉투</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/vat/" class="">부가세</a><a href="/insurance/" class="">4대보험</a><a href="/juhyu/" class="">주휴수당</a><a href="/annual-leave/" class="">연차</a><a href="/freelance/" class="">3.3%</a><a href="/prepayment/" class="">중도상환</a><a href="/parttime/" class="">알바 급여</a><a href="/delivery/" class="">배달앱 수수료</a><a href="/dsr/" class="">DSR</a><a href="/ltv/" class="">LTV 한도</a><a href="/jongbuse/" class="">종부세</a><a href="/loan/" class="">대출이자</a><a href="/deposit/" class="">예금이자</a><a href="/savings/" class="">적금이자</a><a href="/hourly/" class="">시급 월급</a><a href="/brokerage/" class="">중개수수료</a><a href="/acquisition-tax/" class="">취득세</a><a href="/electricity/" class="">전기요금</a><a href="/stock-avg/" class="">물타기</a><a href="/percent/" class="">퍼센트·할인</a><a href="/car-tax/" class="">자동차세</a></nav>
+  <nav class="scroll" id="nav"><a href="/" class="">전체</a><a href="/waste/" class="waste-pill on">대형폐기물</a><a href="/bag/" class="waste-pill">종량제봉투</a><a href="/guide/" class="guide-pill">안내 글</a><a href="/english-address/" class="">영문 주소</a><a href="/severance/" class="">퇴직금</a><a href="/unemployment/" class="">실업급여</a><a href="/acquisition-tax/" class="">취득세</a></nav>
  </div>
 </header>
 <main class="wrap" id="app"><div class="crumb"><a href="/waste/">대형폐기물 수수료</a> › 인천광역시 제물포구</div><h1>제물포구 대형폐기물 수수료</h1><p class="lead">인천광역시 제물포구에서 대형폐기물을 버릴 때 내는 수수료를 품목별로 정리했어요. 품목 62개, 대표 품목은 규격에 따라 침대 3,000원 ~ 12,000원, 소파 3,000원 ~ 11,000원, 장롱 8,000원 ~ 11,000원, 책상 3,000원 ~ 7,000원이에요.</p><label>품목 찾기<input id="q" placeholder="예: 침대, 냉장고, 소파" autocomplete="off"></label><div class="chips"><a href="/waste/item/%EC%B9%A8%EB%8C%80/">침대</a><a href="/waste/item/%EC%86%8C%ED%8C%8C/">소파</a><a href="/waste/item/%EC%9E%A5%EB%A1%B1/">장롱</a><a href="/waste/item/%EC%B1%85%EC%83%81/">책상</a></div><section data-g><h2>가구류 (40)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="TV,오디오받침대모든규격"><td>TV,오디오받침대</td><td>모든규격</td><td>3,000원</td></tr><tr data-k="메트리스유아용침대매트리스"><td>메트리스(침대)</td><td>유아용침대매트리스</td><td>3,000원</td></tr><tr data-k="메트리스1인용매트리스"><td>메트리스(침대)</td><td>1인용매트리스</td><td>8,000원</td></tr><tr data-k="메트리스2인용매트리스"><td>메트리스(침대)</td><td>2인용매트리스</td><td>9,000원</td></tr><tr data-k="문갑모든규격"><td>문갑(거실장)</td><td>모든규격</td><td>6,000원</td></tr><tr data-k="밥상소,4인용미만"><td>밥상</td><td>소(길이1.2m이하), 4인용미만</td><td>3,000원</td></tr><tr data-k="밥상대,4인용이상"><td>밥상</td><td>대(길이1.2m이상), 4인용이상</td><td>4,000원</td></tr><tr data-k="서랍장5단미만"><td>서랍장</td><td>5단미만</td><td>6,000원</td></tr><tr data-k="서랍장5단이상"><td>서랍장</td><td>5단이상(3단양수포함)</td><td>8,000원</td></tr><tr data-k="쇼파테이블"><td>쇼파</td><td>테이블</td><td>3,000원</td></tr><tr data-k="쇼파1인용"><td>쇼파</td><td>1인용</td><td>5,000원</td></tr><tr data-k="쇼파2인용"><td>쇼파</td><td>2인용</td><td>6,000원</td></tr><tr data-k="쇼파3인용"><td>쇼파</td><td>3인용</td><td>10,000원</td></tr><tr data-k="쇼파4인용이상"><td>쇼파</td><td>4인용이상</td><td>11,000원</td></tr><tr data-k="식탁6인용미만"><td>식탁</td><td>6인용미만</td><td>6,000원</td></tr><tr data-k="식탁6인용이상"><td>식탁</td><td>6인용이상</td><td>7,000원</td></tr><tr data-k="신발장소"><td>신발장</td><td>소(1.5m미만)</td><td>3,000원</td></tr><tr data-k="신발장대"><td>신발장</td><td>대(1.5m이상)</td><td>6,000원</td></tr><tr data-k="싱크대소"><td>싱크대(찬장포함)</td><td>소(1m미만)</td><td>4,000원</td></tr><tr data-k="싱크대대"><td>싱크대(찬장포함)</td><td>대(1m이상)</td><td>6,000원</td></tr><tr data-k="의자모든규격"><td>의자</td><td>모든규격</td><td>4,000원</td></tr><tr data-k="장롱1쪽1.2m이상"><td>장롱</td><td>1쪽(4자)1.2m이상</td><td>11,000원</td></tr><tr data-k="장롱1쪽0.9m미만"><td>장롱</td><td>1쪽(3자)0.9m미만</td><td>8,000원</td></tr><tr data-k="장롱1쪽0.9~1.2m"><td>장롱</td><td>1쪽(3자)0.9~1.2m</td><td>10,000원</td></tr><tr data-k="장식장소"><td>장식장(차단스)</td><td>소</td><td>4,000원</td></tr><tr data-k="장식장중"><td>장식장(차단스)</td><td>중</td><td>6,000원</td></tr><tr data-k="장식장대"><td>장식장(차단스)</td><td>대</td><td>8,000원</td></tr><tr data-k="책상상판"><td>책상</td><td>상 판</td><td>3,000원</td></tr><tr data-k="책상컴퓨터책상"><td>책상</td><td>컴퓨터책상</td><td>5,000원</td></tr><tr data-k="책상편수"><td>책상</td><td>편수(외서랍,무서랍)</td><td>6,000원</td></tr><tr data-k="책상양수"><td>책상</td><td>양수(양서랍)</td><td>7,000원</td></tr><tr data-k="책장소"><td>책장(책꽂이)</td><td>소(3단이하)</td><td>5,000원</td></tr><tr data-k="책장대"><td>책장(책꽂이)</td><td>대(3단이상)</td><td>6,000원</td></tr><tr data-k="침대머리모든규격"><td>침대머리</td><td>모든규격</td><td>3,000원</td></tr><tr data-k="침대틀유아용침대틀"><td>침대틀</td><td>유아용침대틀</td><td>5,000원</td></tr><tr data-k="침대틀돌침대"><td>침대틀</td><td>돌침대(돌포함)</td><td>12,000원</td></tr><tr data-k="침대틀1인용"><td>침대틀</td><td>1인용</td><td>3,000원</td></tr><tr data-k="침대틀2인용"><td>침대틀</td><td>2인용(퀸사이즈포함)</td><td>4,000원</td></tr><tr data-k="협탁모든규격"><td>협탁</td><td>모든규격</td><td>2,000원</td></tr><tr data-k="화장대모든규격"><td>화장대</td><td>모든규격</td><td>6,000원</td></tr></table></section><section data-g><h2>가전제품류 (3)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="오락기일반"><td>오락기</td><td>일반</td><td>10,000원</td></tr><tr data-k="옥돌자석매트모든규격"><td>옥돌자석매트(자석요)</td><td>모든규격</td><td>11,000원</td></tr><tr data-k="전기장판모든규격"><td>전기장판</td><td>모든규격</td><td>6,000원</td></tr></table></section><section data-g><h2>기타 (5)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="소화기20kg이하"><td>소화기</td><td>20kg이하</td><td>7,000원</td></tr><tr data-k="소화기10kg이하"><td>소화기</td><td>10kg이하</td><td>5,000원</td></tr><tr data-k="소화기3.3kg이하"><td>소화기</td><td>3.3kg이하</td><td>3,000원</td></tr><tr data-k="유모차모든규격"><td>유모차(보행기)</td><td>모든규격</td><td>3,000원</td></tr><tr data-k="피아노일반"><td>피아노</td><td>일반(얼라이트)</td><td>11,000원</td></tr></table></section><section data-g><h2>생활용품류 (14)</h2><table class="tbl"><tr><th>품목</th><th>규격</th><th>수수료</th></tr><tr data-k="거울반신거울,소"><td>거울</td><td>반신거울,소</td><td>2,000원</td></tr><tr data-k="거울전신거울,대"><td>거울</td><td>전신거울,대</td><td>5,000원</td></tr><tr data-k="돗자리모든규격"><td>돗자리</td><td>모든규격</td><td>5,000원</td></tr><tr data-k="변기모든규격"><td>변기</td><td>모든규격</td><td>5,000원</td></tr><tr data-k="병풍모든규격"><td>병풍</td><td>모든규격</td><td>5,000원</td></tr><tr data-k="세면기모든규격"><td>세면기</td><td>모든규격</td><td>5,000원</td></tr><tr data-k="쌀통다용도"><td>쌀통</td><td>다용도</td><td>4,000원</td></tr><tr data-k="쌀통일반"><td>쌀통</td><td>일반</td><td>3,000원</td></tr><tr data-k="액자소"><td>액자</td><td>소(대각선0.5m미만)</td><td>2,000원</td></tr><tr data-k="액자중"><td>액자</td><td>중(대각선0.5~1.0m)</td><td>3,000원</td></tr><tr data-k="액자대"><td>액자</td><td>대(대각선1m초과)</td><td>5,000원</td></tr><tr data-k="여행용가방소"><td>여행용가방</td><td>소(기내용)</td><td>3,000원</td></tr><tr data-k="여행용가방대"><td>여행용가방</td><td>대(화물용)</td><td>5,000원</td></tr><tr data-k="욕조모든규격"><td>욕조</td><td>모든규격</td><td>10,000원</td></tr></table></section><div class="note"><b>제물포구 종량제봉투 가격도 찾으시나요?</b> · <a href="/bag/%EC%9D%B8%EC%B2%9C-%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/">인천광역시 제물포구 종량제봉투 5L·10L·20L·50L 가격표 바로 보기 →</a></div><h2>대형폐기물 버리는 순서</h2><ol class="how"><li>구청·시청 홈페이지나 대형폐기물 신고 앱에서 품목을 골라 배출 신고를 해요.</li><li>안내된 수수료를 내면 신고번호(또는 납부필증)가 나와요. 동 주민센터나 판매소에서 스티커를 사는 곳도 있어요.</li><li>신고번호를 종이에 적거나 스티커를 물건에 잘 보이게 붙여요.</li><li>정해진 날짜에 집 앞이나 지정 장소에 내놓으면 수거해 가요.</li></ol><div class="note"><b>무료로 버리는 방법</b> · 냉장고, 세탁기, 에어컨, TV 같은 대형 가전은 <a href="https://15990903.or.kr">폐가전제품 무료 방문수거(1599-0903)</a>를 신청하면 수수료 없이 가져가요. 신청 조건은 해당 사이트에서 확인하세요.</div><p class="cap">출처: 공공데이터포털 「전국대형폐기물수거수수료정보표준데이터」 · 관리기관 인천광역시 제물포구청 · 데이터 기준일 2026-07-23. 수수료는 바뀔 수 있으니 신고할 때 구청·시청 안내를 꼭 확인하세요.</p><script>(()=>{const q=document.getElementById("q");if(!q)return;q.addEventListener("input",()=>{const v=q.value.replace(/\s/g,"");document.querySelectorAll("[data-k]").forEach(e=>{e.hidden=v&&!e.dataset.k.includes(v)});document.querySelectorAll("[data-g]").forEach(g=>{g.hidden=!g.querySelector("[data-k]:not([hidden])")})})})()</script></main>
 <footer>
  <div class="wrap">
-  <p><b>참고용 안내</b> · 이 사이트의 모든 결과는 공개된 법령과 발표 자료를 바탕으로 한 <b>참고용 추정치</b>예요. 실제 금액은 회사 규정, 개인 상황, 법령 개정에 따라 달라질 수 있어요. 정확한 금액은 고용노동부(국번 없이 1350), 국세청(126), 위택스(지방세), 한국전력공사(123), 국민건강보험공단(1577-1000)에서 꼭 확인하세요.</p>
-  <nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a></nav><p>요율 기준일: 2026년 12월 19일 확인</p>
+  <p><b>참고용 안내</b> · 이 사이트의 모든 결과는 공개된 법령과 발표 자료를 바탕으로 한 <b>참고용 추정치</b>예요. 실제 금액은 회사 규정, 개인 상황, 법령 개정에 따라 달라질 수 있어요. 정확한 금액은 <a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a>(국번 없이 1350), <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a>(126), <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>(지방세), 한국전력공사(123), <a href="https://www.nhis.or.kr" target="_blank" rel="noopener">국민건강보험공단</a>(1577-1000)에서 꼭 확인하세요. 법령 원문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>에서 볼 수 있어요.</p>
+  <nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a></nav><p>요율 기준일: 2026년 12월 19일 확인</p>
  </div>
 </footer>
 
@@ -265,7 +296,7 @@ const CATS=[
   ['life','생활·차'],
 ];
 const CAT_LABEL=Object.fromEntries(CATS);
-const NAV_SHORT={'중도상환수수료':'중도상환','배민·쿠팡이츠 수수료':'배달앱 수수료','주식 물타기':'물타기','퍼센트·할인율':'퍼센트·할인','LTV 주담대 한도':'LTV 한도','종합부동산세':'종부세'};
+const NAV_SHORT={'중도상환수수료':'중도상환','배민·쿠팡이츠 수수료':'배달앱 수수료','주식 물타기':'물타기','퍼센트·할인율':'퍼센트·할인','LTV 주담대 한도':'LTV 한도','종합부동산세':'종부세','영문 주소 변환기':'영문 주소'};
 
 const WASTE_ITEMS=[
   ['침대',['침대','매트리스','프레임']],
@@ -290,6 +321,7 @@ const C=[
   if(work<365)return['대상 아님',`재직 ${work}일. 퇴직금은 1년(365일) 이상, 주 15시간 이상 일해야 받을 수 있어요.`];
   return[W(pay),rows([['재직일수',work.toLocaleString()+'일'],['3개월 기간 일수',p+'일'],['1일 평균임금',W(avg)],['예상 퇴직금 (세전)',W(pay),1]])+'<div class="note">퇴직소득세가 빠지기 전 금액이에요. 1일 평균임금이 통상임금보다 적으면 통상임금으로 계산해요.</div>']},
  how:['퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)','1일 평균임금 = 퇴사 전 3개월 임금 총액 ÷ 그 기간의 날짜 수','상여금과 연차수당은 1년치의 3/12만큼 더해요','근로자퇴직급여 보장법 제8조 기준'],
+ ex:"예를 들어 월급 300만 원을 받고 3년 일했다면, 퇴사 전 3개월 임금 900만 원을 그 기간 날짜 수(약 92일)로 나눈 1일 평균임금은 약 97,826원이에요. 여기에 30일과 재직연수 3년을 곱하면 퇴직금은 약 880만 원이 됩니다. 상여금이나 연차수당이 있으면 1년치의 3/12만큼 평균임금에 더해져 금액이 조금 늘어나요.",src:"고용노동부·근로자퇴직급여 보장법 제8조 (2026-12-27 확인, law.go.kr)",
  faq:[['5인 미만 사업장이나 알바도 퇴직금을 받나요?','네. 사업장 규모와 관계없이 같은 곳에서 1년(365일) 이상, 4주 평균 1주 소정근로시간 15시간 이상 일하면 퇴직금을 받을 수 있어요.'],['퇴직금은 퇴사 후 며칠 안에 받아야 하나요?','원칙적으로 퇴직일로부터 14일 이내에 지급돼야 해요. 합의 없이 늦어지면 지연이자가 붙을 수 있고 고용노동부(1350)에 신고할 수 있어요.'],['퇴직금도 세금을 떼나요?','네. 근속연수공제 등을 적용한 퇴직소득세와 지방소득세를 떼고 입금되며, 만 55세 미만은 원칙적으로 IRP 계좌로 수령해요.']]},
 
 {id:'unemployment',name:'실업급여 계산기',vol:'직장인',desc:'나이·가입기간으로 받는 날수와 총액',cat:'work',
@@ -300,6 +332,7 @@ const C=[
   const tbl=[[120,150,180,210,240],[120,180,210,240,270]];const n=tbl[+$('u3').value][+$('u4').value];
   return[W(d*n),rows([['1일 평균임금',W(avg)],['구직급여 하루 금액',`${W(d)} <small>(${tag})</small>`],['받는 날수',n+'일'],['총 예상 수령액',W(d*n),1]])+`<div class="note">2027년 하한액은 최저임금 ${MW.toLocaleString()}원 × 80% × 8시간 = 68,480원이에요. 현재 상한액(68,100원)보다 높아져서, 시행령이 바뀌기 전까지는 하한액이 사실상 상한 역할을 해요. 정부 개편안(상한액 약 70,534원, 주 6일 지급)은 아직 시행 전이에요.</div>`]},
  how:['자발적 퇴사는 원칙적으로 받을 수 없어요 (권고사직·계약만료 등은 가능)','퇴사 전 18개월 동안 고용보험 가입 일수가 180일 이상이어야 해요','하루 금액 = 평균임금 × 60%, 하한·상한 사이로 맞춤','받는 날수는 나이와 가입기간 표(120~270일)를 따라요'],
+ ex:"예를 들어 하루 평균임금이 10만 원이면 하루 실업급여는 그 60%인 6만 원이 기준이에요. 다만 하한액과 상한액 사이로 맞춰지기 때문에 실제 하루 금액은 이 범위 안에서 정해집니다. 받는 날수가 150일이라면 상·하한 적용 전 기준으로 약 900만 원을 받는 셈이에요.",src:"고용노동부·고용보험법 (2026-12-27 확인, moel.go.kr)",
  faq:[['피보험 단위기간 180일은 6개월 일하면 되나요?','주 5일 근무 기준 유급휴일(주휴일)까지 포함해 주 6일씩 계산되므로 보통 약 7개월(약 30주) 정도 일해야 180일이 채워져요.'],['자발적 퇴사인데 예외로 받을 수 있는 경우가 있나요?','임금 체불, 왕복 3시간 이상 출퇴근 불가 사유, 건강상 근무 불가(진단서 필요) 등 정당한 이직 사유가 인정되면 예외적으로 수급할 수 있어요.']]},
 
 {id:'vat',name:'부가세 계산기',vol:'사장님',desc:'일반·간이과세자 예상 부가세 납부액',cat:'biz',
@@ -313,6 +346,7 @@ const C=[
   if(s<48000000)return['납부 면제',rows([['계산상 세액',W(pay)]])+'<div class="note">간이과세자는 1년 매출(공급대가)이 4,800만 원 미만이면 부가세 납부가 면제돼요. 신고는 해야 해요.</div>'];
   return[W(pay),rows([['매출 × 업종 부가가치율 × 10%',W(tax)],['매입 × 0.5% 공제',W(m*.005)],['카드 매출 세액공제 1.3%',W(Math.min(card,tax))],['예상 납부액',W(pay),1]])+'<div class="note">간이과세자는 1년(1~12월) 매출로 계산하고, 환급은 없어요.</div>']},
  how:['일반과세자: 매출세액 − 매입세액 − 각종 공제','간이과세자: 매출 × 업종별 부가가치율 × 10% − 매입 × 0.5% − 카드공제','간이과세자 기준: 직전 연 매출 1억 400만 원 미만','부가가치세법 제37조, 제63조, 제46조 기준'],
+ ex:"예를 들어 일반과세자가 공급가액 1,000만 원어치를 팔고 500만 원어치를 사 왔다면, 매출세액 100만 원에서 매입세액 50만 원을 뺀 50만 원이 낼 부가세예요. 카드 매출 공제나 전자신고 공제가 있으면 여기서 더 줄어듭니다. 간이과세자는 업종별 부가가치율을 곱하는 방식이라 같은 매출이라도 금액이 달라요.",src:"국세청·부가가치세법 (2026-12-27 확인, nts.go.kr)",
  faq:[['부가세 신고는 언제 하나요?','개인 일반과세자는 1년에 2번(7월 25일, 다음 해 1월 25일), 간이과세자는 1년에 1번(다음 해 1월 25일) 신고·납부해요.'],['간이과세자도 매출이 4,800만 원 미만이면 신고 안 해도 되나요?','아니요. 납부만 면제될 뿐 부가세 신고 자체는 기한 안에 꼭 해야 해요.']]},
 
 {id:'insurance',name:'4대보험 계산기',vol:'직장인·사장님',desc:'월급에서 빠지는 4대보험료 (근로자·회사)',cat:'work',
@@ -322,6 +356,7 @@ const C=[
   const me=np+hi+lt+ei,co=np+hi+lt+ce;
   return[W(me),'<table><tr><th>항목</th><th>근로자</th><th>회사</th></tr>'+[['국민연금 5%',np,np],['건강보험 3.595%',hi,hi],['장기요양 (건보료의 13.9%)',lt,lt],['고용보험',ei,ce]].map(x=>`<tr><td>${x[0]}</td><td style="text-align:right">${W(x[1])}</td><td>${W(x[2])}</td></tr>`).join('')+`<tr class="sum"><td>합계</td><td style="text-align:right">${W(me)}</td><td>${W(co)}</td></tr></table><div class="note">소득세·지방소득세와 산재보험(회사 부담, 업종별)은 빠져 있어요. 국민연금은 기준소득월액 41만~659만 원 사이로 계산해요.</div>`]},
  how:['2027년 국민연금 10% (근로자·회사 각 5%), 연금개혁에 따른 확정 인상','건강보험 7.19% 동결, 장기요양 0.9994%','고용보험 실업급여 요율은 1.8%→2.0% 인상 예정이지만 시행령 개정 전이에요','실제 고지액은 보수월액 신고와 정산에 따라 달라요'],
+ ex:"예를 들어 월급 300만 원이면 근로자 부담은 국민연금 5%인 15만 원, 건강보험 약 10만 7,850원, 장기요양 약 3만 원, 고용보험 0.9%인 2만 7,000원으로 합계 약 31만 5,000원이에요. 식대 같은 비과세 급여가 있으면 산정 기준이 낮아져 보험료도 줄어듭니다.",src:"국민건강보험공단·국민연금공단 2027년 요율 (2026-12-27 확인, nhis.or.kr)",
  faq:[['식대 20만 원을 비과세에 넣으면 왜 보험료가 줄어드나요?','식대·자가운전보조금 같은 비과세 급여는 4대보험 산정 기준 보수월액에서 빠지기 때문이에요.'],['산재보험료는 왜 근로자 표에 없나요?','산재보험료는 100% 회사(사업주)만 부담하고 업종별 요율이 달라 근로자 월급에서 공제되지 않아요.']]},
 
 {id:'juhyu',name:'주휴수당 계산기',vol:'알바·사장님',desc:'주 15시간 이상 알바의 주휴수당과 월급',cat:'work',
@@ -331,6 +366,7 @@ const C=[
   const jh=Math.min(h,40)/40*8,jp=jh*w,wk=h*w+jp,mo=wk*365/7/12;
   return[W(jp)+' /주',rows([['주 근무시간',h+'시간'],['주휴시간',jh.toFixed(1)+'시간'],['주급 (주휴 포함)',W(wk)],['월 환산 (×4.345주)',W(mo),1]])+low]},
  how:['주 15시간 이상 일하고, 정해진 날 모두 출근하면 받아요','주휴수당 = (주 근무시간 ÷ 40) × 8 × 시급, 40시간 넘으면 8시간분','5인 미만 사업장도 주휴수당은 줘야 해요','근로기준법 제55조, 시행령 제30조'],
+ ex:"예를 들어 시급 10,700원으로 주 20시간 일하면 주휴수당은 (20÷40)×8×10,700원 = 42,800원이에요. 한 달이면 주휴수당만 약 18만 원이 더해집니다. 주 15시간 미만이면 주휴수당이 없고, 정해진 날을 무단결근하면 그 주 주휴수당은 발생하지 않아요.",src:"고용노동부·근로기준법 제55조 (2026-12-27 확인, moel.go.kr)",
  faq:[['지각이나 조퇴를 하면 주휴수당이 없어지나요?','아니요. 지각·조퇴는 결근이 아니므로 주휴수당 지급 대상이에요. 다만 무단결근으로 하루를 빠지면 그 주 주휴수당이 발생하지 않아요.'],['퇴사하는 마지막 주도 주휴수당을 받나요?','그 주 소정근로일을 모두 개근하고, 근로관계가 주휴일까지 유지되면 받을 수 있어요.']]},
 
 {id:'annual-leave',name:'연차 계산기',vol:'직장인',desc:'입사일로 올해 연차 개수와 연차수당',cat:'work',
@@ -341,6 +377,7 @@ const C=[
   const pay=num('a3')*num('a4')*8;
   return[n+'일',rows([['근속 기간',`${y}년 ${m%12}개월`],['계산 방식',what],['올해 연차',n+'일'],['남은 연차 수당',W(pay),1]])+'<div class="note">1년간 80% 이상 출근 기준이에요. 회사가 1월 1일 기준(회계연도)으로 주면 개수가 다를 수 있어요. 5인 미만 사업장은 연차가 없어요.</div>']},
  how:['1년 미만: 매달 개근하면 1일씩, 최대 11일','1년 이상(80% 출근): 15일','3년차부터 2년마다 1일 추가, 최대 25일','근로기준법 제60조'],
+ ex:"예를 들어 월급 300만 원이면 1일 통상임금은 약 11만 4,800원(300만 원÷209시간×8시간)이에요. 안 쓴 연차가 5일이면 연차수당은 약 57만 원이 됩니다. 다만 회사가 적법한 사용 촉진 절차를 거쳤다면 수당 지급 의무가 면제될 수 있어요.",src:"고용노동부·근로기준법 제60조 (2026-12-27 확인, moel.go.kr)",
  faq:[['안 쓴 연차는 무조건 돈으로 받나요?','회사가 법령에 따라 적법한 연차 사용 촉진 절차를 진행했다면 미사용 수당 지급 의무가 면제될 수 있어요. 촉진이 없었다면 수당으로 받을 수 있어요.'],['입사 1년 미만 신입도 연차가 생기나요?','네. 상시 5인 이상 사업장이라면 1개월 개근할 때마다 1일씩, 1년 미만 기간 동안 최대 11일이 생겨요.']]},
 
 {id:'freelance',name:'3.3% 계산기',vol:'프리랜서',desc:'프리랜서·알바 3.3% 떼고 받는 돈',cat:'biz',
@@ -350,6 +387,7 @@ const C=[
   let g=x;if($('f0').value==='b'){g=Math.ceil(x/.967);while(g-tax(g)[0]-tax(g)[1]<x)g++;while(g>0&&g-1-tax(g-1)[0]-tax(g-1)[1]>=x)g--}
   const [it,lt]=tax(g);return[W(g-it-lt),rows([['지급액 (세전)',W(g)],['사업소득세 3%',W(it)],['지방소득세 0.3%',W(lt)],['실수령액',W(g-it-lt),1]])+'<div class="note">5월 종합소득세 신고 때 실제 세금과 비교해 더 내거나 돌려받아요. 소득세가 1,000원 미만이면 떼지 않아요.</div>']},
  how:['사업소득 원천징수: 소득세 3% + 지방소득세 0.3%','10원 미만은 버려요','실수령으로 지급액 역산도 가능해요','소득세법 제129조'],
+ ex:"예를 들어 100만 원을 받기로 했다면 3.3%인 33,000원을 떼고 967,000원이 입금돼요. 이 33,000원은 소득세 3%와 지방소득세 0.3%를 미리 낸 것이어서, 다음 해 5월 종합소득세 신고 때 실제 세금과 비교해 정산합니다. 소득이 적으면 돌려받는 경우가 많아요.",src:"국세청·소득세법 제129조 (2026-12-27 확인, nts.go.kr)",
  faq:[['3.3% 떼고 받으면 세금 끝난 건가요?','아니요. 미리 떼어 둔 세금(원천징수)이라 다음 해 5월 종합소득세 신고를 통해 정산해야 해요. 소득이 적으면 환급받는 경우가 많아요.'],['3.3% 떼는 알바도 주휴수당·퇴직금을 받을 수 있나요?','계약서 형식과 무관하게 실제 출퇴근·지휘감독을 받는 근로자라면 주휴수당·퇴직금 대상이 될 수 있어요.']]},
 
 {id:'prepayment',name:'중도상환수수료 계산기',vol:'대출',desc:'대출 빨리 갚을 때 내는 수수료',cat:'money',
@@ -358,6 +396,7 @@ const C=[
   const fee=num('p1')*num('p2')/100*left/tot;
   return[W(fee),rows([['부과 기간',tot+'일'],['남은 기간',left+'일'],['남은 비율',(left/tot*100).toFixed(1)+'%'],['예상 수수료',W(fee),1]])+(left===0?'<div class="note">부과 기간이 지나서 수수료가 없어요.</div>':'<div class="note">2025년부터 은행 수수료율이 실제 비용 수준으로 낮아졌어요. 정확한 요율은 대출 계약서나 은행 앱에서 확인하세요.</div>')]},
  how:['수수료 = 상환금액 × 수수료율 × (남은 기간 ÷ 부과 기간)','보통 대출 후 3년이 지나면 면제','은행·상품마다 수수료율이 달라요'],
+ ex:"예를 들어 1억 원을 갚는데 수수료율이 1.2%이고 부과 기간 3년 중 1년이 남았다면 수수료는 1억 원×1.2%×(1÷3) = 40만 원이에요. 대출을 받은 지 3년이 지나면 대부분 수수료가 면제됩니다. 매년 원금의 일정 비율까지 면제해 주는 상품도 있으니 약관을 먼저 확인하세요.",src:"금융감독원·각 은행 대출 약관 (2026-12-27 확인, fss.or.kr)",
  faq:[['일부 금액만 갚아도 중도상환수수료가 나오나요?','상품에 따라 매년 원금의 10% 등 일정 한도까지 수수료 면제 조건이 있는 경우가 많으니 은행 앱 약관을 먼저 확인하세요.'],['3년이 지나면 수수료가 0원인가요?','대부분의 은행 대출은 최초 대출 실행일로부터 3년 경과 시 중도상환수수료가 면제돼요.']]},
 
 {id:'parttime',name:'알바 급여 계산기',vol:'알바',desc:'야간·연장 가산수당까지 넣은 월급',cat:'work',
@@ -367,6 +406,7 @@ const C=[
   const jp=wh>=15?Math.min(wh,40)/40*8*w:0;const wk=base+otp+np+jp,mo=wk*365/7/12;
   return[W(mo)+' /월',rows([['주 근무시간',wh+'시간'],['기본급 (주)',W(base)],['연장 가산 50% (주 '+ot+'시간)',W(otp)],['야간 가산 50% (주 '+(n*d)+'시간)',W(np)],['주휴수당 (주)',W(jp)],['주급 합계',W(wk)],['월 환산',W(mo),1]])+(big?'':'<div class="note">5인 미만 사업장은 연장·야간 가산수당이 의무가 아니에요. 주휴수당은 줘야 해요.</div>')]},
  how:['하루 8시간 또는 주 40시간 넘는 시간은 연장근로: 50% 더','밤 10시~아침 6시는 야간근로: 50% 더 (연장과 겹치면 둘 다)','가산수당은 상시 5인 이상 사업장만 의무','근로기준법 제56조'],
+ ex:"예를 들어 시급 10,700원으로 주 20시간 일하고 그중 4시간이 밤 10시 이후라면, 기본급 214,000원에 야간 가산 21,400원(10,700원×50%×4시간)과 주휴수당 42,800원이 더해져 한 주에 약 278,200원이에요. 가산수당은 상시 5인 이상 사업장에서 의무예요.",src:"고용노동부·근로기준법 제56조 (2026-12-27 확인, moel.go.kr)",
  faq:[['휴게시간도 급여에 포함되나요?','아니요. 근로시간 4시간마다 30분 이상 주어지는 휴게시간은 무급이 원칙이라 실제 일한 시간만 입력해야 해요.'],['연장근무와 야간근무가 겹치면 어떻게 계산하나요?','5인 이상 사업장이라면 연장 50%와 야간 50%가 중복 가산돼 기본 시급의 200%(+100%)가 적용돼요.']]},
 
 {id:'delivery',name:'배민·쿠팡이츠 수수료 계산기',vol:'사장님',desc:'주문 한 건에서 실제로 남는 돈',cat:'biz',
@@ -375,6 +415,7 @@ const C=[
   let br=food*num('d1')/100;if($('d8').checked&&o<=10000)br=0;const pay=(food+tip)*num('d6')/100;const vat=(br+pay+fee)*.1;const take=food+tip-br-pay-fee-vat;const left=take-cost;
   return[W(left),rows([['손님 결제 (할인 후 + 배달팁)',W(food+tip)],['중개수수료 '+num('d1')+'%','− '+W(br)],['결제수수료','− '+W(pay)],['가게 부담 배달비','− '+W(fee)],['수수료 부가세 10%','− '+W(vat)],['정산 받는 돈',W(take)],['재료비·포장비','− '+W(cost)],['한 건에서 남는 돈',W(left),1]])+`<div class="cap" style="margin-top:8px">주문금액 대비 앱에 나가는 돈 ${o?((br+pay+fee+vat)/o*100).toFixed(1):0}% · 남는 돈 ${o?(left/o*100).toFixed(1):0}%</div><div class="note">2025년 상생요금제(배민 2025년 2월, 쿠팡이츠 4월 시행) 기준이에요. 가게 할인 금액은 수수료 계산에서 빠져요. 배달비와 결제수수료는 지역·요금제마다 달라서 정산서 숫자를 넣으면 가장 정확해요.</div>`]},
  how:['매출 상위 35% 7.8%, 35~80% 6.8%, 하위 20% 2.0%','가게 부담 배달비 1,900~3,400원 (구간·지역별)','배민은 3개월 단위로 구간을 정하고, 쿠팡이츠는 매달 실매출로 정해 차액을 환급해요','수수료·배달비에는 부가세 10%가 붙어요'],
+ ex:"예를 들어 20,000원 주문에 중개수수료 6.8%가 붙으면 1,360원, 가게 부담 배달비가 2,500원이면 부가세까지 합쳐 약 4,246원이 빠져 음식값에서 약 15,754원이 남아요. 여기서 재료비와 인건비를 빼야 실제 이익이 됩니다. 수수료 구간은 매출 규모에 따라 달라져요.",src:"배달의민족·쿠팡이츠 수수료 안내 (2026-12-27 확인)",
  faq:[['가게 쿠폰 할인을 넣으면 수수료도 줄어드나요?','네. 가게 자체 부담 할인액은 중개수수료 산정 기준 금액에서 제외돼요.'],['수수료 부가세 10%는 돌려받을 수 있나요?','일반과세자라면 앱에서 발행되는 수수료 세금계산서로 부가세 신고 때 매입세액 공제를 받을 수 있어요.']]},
 
 {id:'dsr',name:'DSR 계산기',vol:'대출·집',desc:'스트레스 DSR 3단계 가산금리 반영 비율·최대 한도 계산',cat:'money',isNew:1,
@@ -401,6 +442,7 @@ const C=[
   const maxBase=avail/annPay(1,r0),maxStr=avail/annPay(1,r0+add),cut=Math.max(0,maxBase-maxStr);
   return[W(maxStr),rows([['적용 DSR 한도',`${capPct}% (연 ${W(inc*capPct/100)})`],['기존 대출 차감 후 가용 연 원리금',W(avail)],['적용 심사 금리',`${(r0+add).toFixed(2)}% <small>(기본 ${r0}% + 가산 ${add}%)</small>`],['스트레스 적용 전 최대 한도',W(maxBase)],['스트레스 가산으로 줄어든 한도','− '+W(cut)],['스트레스 DSR 적용 최대 한도',W(maxStr),1]])+cross+'<div class="note">원리금 상환 능력(DSR) 기준 최대치예요. 실제 대출 시 집값 기준 LTV 한도와 규제지역 총액 상한도 함께 적용돼요.</div>']},
  how:['DSR(%) = (신규 대출 연 원리금 + 기존 대출 연 원리금) ÷ 연소득 × 100','스트레스 DSR은 한도 심사 시 실제 금리에 가산금리를 더해 보수적으로 계산해요 (실제 이자가 오르는 건 아니에요)','수도권·규제지역 주담대는 3.0%, 비수도권 주담대는 0.75%, 신용·기타대출은 1.5% 등 변동·혼합·주기형에 따라 달라져요','금융위원회 스트레스 DSR 3단계 기준 (2026.12 확인)'],
+ ex:"예를 들어 연소득이 6,000만 원이고 새 대출과 기존 대출의 연간 원리금 합계가 2,400만 원이면 DSR은 40%예요. 은행권 한도가 40%라면 이 지점에서 더 빌리기 어려워집니다. 스트레스 DSR은 실제 이자가 아니라 한도 심사 때만 가산금리를 더해 계산해요.",src:"금융위원회 스트레스 DSR 3단계 기준 (2026-12-27 확인, fsc.go.kr)",
  faq:[['스트레스 가산금리를 더하면 실제 내는 대출 이자도 올라가나요?','아니요. 스트레스 가산금리는 은행이 대출 한도를 심사할 때만 더하는 가상의 금리예요. 실제 매달 내는 이자는 약정한 기본 금리로 계산돼요.'],['변동형보다 혼합형·주기형 주담대가 한도가 더 많이 나오나요?','네. 고정금리 기간이나 금리 변동 주기가 긴 상품일수록 스트레스 가산금리 적용 비율이 낮아져 대출 한도 확보에 유리해요.'],['전세대출이나 중도금대출도 DSR에 포함되나요?','일반적으로 전세대출 원금이나 중도금·이주비대출 등은 제외되지만, 전세대출 이자 반영 확대 등 정책이 수시로 바뀌므로 거래 은행에 꼭 확인하세요.']]},
 
 {id:'ltv',name:'LTV 주담대 한도 계산기',vol:'대출·집',desc:'집값·지역·생애최초 기준 주택담보대출 최대 한도',cat:'money',isNew:1,
@@ -412,6 +454,7 @@ const C=[
   const cross=`<div class="note">LTV 한도가 나와도 연소득 기준 <b>DSR</b>이 부족하면 덜 나올 수 있어요. <a href="${U('dsr')}"><b>DSR 계산기로 소득 한도 바로 확인 →</b></a></div>`;
   return[W(lim),rows([['주택 시가',W(v)],['LTV 적용 금액 ('+rt+'%)',W(raw)],['선순위 대출 차감','− '+W(pre)],['임차보증금·방 공제 차감','− '+W(dep)],['LTV 기준 최대 대출 가능액',W(lim),1],['필요 자기자금 (집값 − 대출)',W(own)]])+cross+'<div class="note">정부 부동산 대책에 따라 규제지역 여부·시가별 총액 상한(예: 규제지역 15억 이하 최대 6억 등)이 달라질 수 있어 위 LTV 비율을 직접 수정해 계산할 수 있어요.</div>']},
  how:['LTV 최대 한도 = (주택 시가 × LTV 비율) − 선순위 채권 − 임차보증금(소액임차보증금 포함)','비규제지역은 무주택 70% · 생애최초 최대 80%, 규제지역은 무주택 40% · 생애최초 최대 70% 수준','담보가치는 KB시세 일반평균가, 한국부동산원 시세, 감정가 중 은행 기준가를 적용해요','실제 대출은 LTV 한도와 DSR 한도 중 더 적은 금액으로 결정돼요'],
+ ex:"예를 들어 5억 원짜리 집에 LTV 70%가 적용되면 최대 3억 5,000만 원까지 가능해요. 여기서 선순위 대출이나 임차보증금 5,000만 원을 빼면 실제 한도는 3억 원이 됩니다. 최종 대출액은 이 LTV 한도와 DSR 한도 중 더 적은 쪽으로 정해져요.",src:"금융위원회·주택담보대출 규제 기준 (2026-12-27 확인, fsc.go.kr)",
  faq:[['방 공제(소액임차보증금)는 꼭 빠져야 하나요?','주택담보대출 시 세입자가 없더라도 지역별 소액임차보증금 1개 방분만큼 한도에서 차감될 수 있어요. 다만 MCI·MCG 보증보험에 가입하면 방 공제 없이 받을 수 있는 경우가 많아요.'],['매매가와 KB시세가 다르면 어떤 금액으로 계산하나요?','아파트는 보통 매매가가 아니라 KB시세(일반평균가)를 우선 기준으로 삼아요. 분양권·신축 등 시세가 없으면 감정평가액이나 분양가를 기준으로 해요.'],['생애최초 LTV 70~80%는 누구나 받을 수 있나요?','세대원 모두 과거 주택 소유 이력이 없어야 하며, 규제지역에서는 6개월 이내 전입 의무 등 조건이 붙어요.']]},
 
 {id:'jongbuse',name:'종합부동산세 계산기',vol:'세금·집',desc:'공시가격·1주택 공제·고령자·장기보유 반영 예상 종부세',cat:'money',isNew:1,
@@ -447,6 +490,7 @@ const C=[
   tr.push(['결정 종합부동산세',W(jbTax)],['농어촌특별세 (종부세의 20%)',W(nong)],['총 납부 예상액',W(tot),1]);
   return[W(tot),rows(tr)+'<div class="note">과세표준 기준 재산세 중복분 추정치를 반영한 참고용 금액이에요. 부부 공동명의 특례, 세부담 상한(150%), 실제 재산세 안분액은 국세청 홈택스 종부세 모의계산에서 꼭 확인하세요.</div>']},
  how:['과세표준 = (인별 주택 공시가격 합계 − 기본공제) × 공정시장가액비율(60%)','기본공제: 1세대 1주택자 12억 원, 일반·다주택자 9억 원 (부부 공동명의 시 인별 각 9억, 총 18억 공제 가능)','1세대 1주택자는 고령자(20~40%) + 장기보유(20~50%) 세액공제를 합산 최대 80%까지 적용','최종 납부액 = 결정 종합부동산세 + 농어촌특별세(종부세의 20%)','종합부동산세법 제8조·제9조 기준 (2026.12 확인)'],
+ ex:"예를 들어 1세대 1주택 공시가격이 15억 원이면 기본공제 12억 원을 뺀 3억 원에 공정시장가액비율 60%를 곱한 1억 8,000만 원이 과세표준이에요. 여기에 세율을 곱하고 고령자·장기보유 공제를 적용한 뒤 농어촌특별세 20%가 더해집니다. 실거래가가 아니라 공시가격 기준이라는 점이 중요해요.",src:"국세청·종합부동산세법 (2026-12-27 확인, nts.go.kr)",
  faq:[['실거래가가 15억이면 종부세를 내야 하나요?','아니요. 종부세는 실거래가가 아니라 매년 국토교통부가 발표하는 "공동주택·개별주택 공시가격"을 기준으로 계산해요. 공시가격은 보통 시세보다 낮아요.'],['부부 공동명의와 1세대 1주택 단독명의 중 어떤 게 유리한가요?','공동명의는 각자 9억 원씩 총 18억 원까지 공제받을 수 있어 유리할 때가 많지만, 고령자·장기보유 공제(최대 80%)가 크다면 1세대 1주택 특례를 신청하는 게 유리할 수 있어요.'],['종부세는 언제 내나요?','매년 6월 1일 기준 주택 소유자에게 부과되며, 그해 12월 1일부터 12월 15일까지 납부해요. 세액이 300만 원을 넘으면 분납도 가능해요.']]},
 
 {id:'loan',name:'대출이자 계산기',vol:'대출',desc:'원리금균등·원금균등·만기일시 월 상환액',cat:'money',
@@ -455,6 +499,7 @@ const C=[
   if(m==='a'){first=r?P*r*(1+r)**n/((1+r)**n-1):P/n;tot=first*n-P}else if(m==='b'){first=P/n+P*r;tot=P*r*(n+1)/2}else{first=P*r;tot=P*r*n}
   return[W(first)+' /월',rows([['첫 달 상환액',W(first)],m==='b'?['마지막 달 상환액',W(P/n*(1+r))]:['',''],['총 이자',W(tot)],['총 상환액',W(P+tot),1]].filter(x=>x[0]))+(m==='c'?'<div class="note">만기일시는 마지막 달에 원금 '+W(P)+'을 한 번에 갚아요.</div>':'')]},
  how:['원리금균등: 매달 같은 금액, 초반엔 이자 비중이 커요','원금균등: 원금을 똑같이 나눠 갚아서 총 이자가 가장 적어요','만기일시: 매달 이자만 내고 마지막에 원금을 갚아요','실제 대출은 중도상환수수료, 금리 변동에 따라 달라져요'],
+ ex:"예를 들어 1억 원을 연 4%로 30년 원리금균등 상환하면 매달 약 47만 7,000원을 갚아요. 원금균등은 첫 달 부담이 더 크지만 총 이자는 더 적습니다. 만기일시는 매달 이자만 내서 월 부담은 가장 작지만 마지막에 원금을 한 번에 갚아야 해요.",src:"금융감독원 대출 상환 방식 안내 (2026-12-27 확인, fss.or.kr)",
  faq:[['원리금균등과 원금균등 중 어떤 게 유리한가요?','총 이자는 원금균등이 더 적지만 초반 월 상환 부담이 커요. 매달 일정한 지출 계획을 세우고 싶다면 원리금균등이 편해요.'],['금리가 0.5%p 바뀌면 체감이 큰가요?','1억 원·30년 만기 기준으로 연 0.5%p 차이는 총 이자에서 약 1,000만 원 이상 차이 나므로 갈아타기 전 꼭 비교해 보세요.']]},
 
 {id:'deposit',name:'예금이자 계산기',vol:'예금',desc:'목돈을 맡기면 세금 떼고 받는 이자',cat:'money',
@@ -462,6 +507,7 @@ const C=[
  run(){const P=num('e1'),r=num('e2')/100,n=num('e3');const g=$('e4').value==='s'?P*r*n/12:P*((1+r/12)**n-1);const t=T10(g*+$('e5').value);
   return[W(P+g-t),rows([['세전 이자',W(g)],['이자 세금',W(t)],['세후 이자',W(g-t)],['만기 수령액',W(P+g-t),1]])]},
  how:['단리: 원금 × 연 이율 × 개월 ÷ 12','월복리: 매달 붙은 이자에도 다시 이자가 붙어요','이자소득세 14% + 지방소득세 1.4% = 15.4%'],
+ ex:"예를 들어 1,000만 원을 연 3.5%로 1년 맡기면 이자는 35만 원이에요. 이자소득세 15.4%인 53,900원을 떼면 실제로 받는 이자는 296,100원이 됩니다. 월복리 상품은 이자에 이자가 붙어 단리보다 조금 더 받아요.",src:"국세청·소득세법 이자소득 원천징수 (2026-12-27 확인, nts.go.kr)",
  faq:[['예금 이자에도 종합소득세 신고가 필요한가요?','연간 금융소득(이자+배당)이 2,000만 원 이하라면 15.4% 원천징수로 세금이 끝나 별도 신고하지 않아요.'],['세금우대(9.5%)는 누구나 받을 수 있나요?','상호금융(농협·신협·새마을금고 등) 조합원 출자금 기준 등 조건이 있고 비과세·우대 한도가 정해져 있어요.']]},
 
 {id:'savings',name:'적금이자 계산기',vol:'적금',desc:'매달 넣는 적금의 만기 금액',cat:'money',
@@ -469,6 +515,7 @@ const C=[
  run(){const A=num('g1'),r=num('g2')/100/12,n=Math.round(num('g3'));let g=0;if($('g4').value==='s')g=A*r*n*(n+1)/2;else for(let k=1;k<=n;k++)g+=A*((1+r)**k-1);const t=T10(g*+$('g5').value);
   return[W(A*n+g-t),rows([['원금 합계',W(A*n)],['세전 이자',W(g)],['이자 세금',W(t)],['만기 수령액',W(A*n+g-t),1]])+'<div class="note">적금 이자율이 연 4%라도, 매달 넣은 돈마다 맡긴 기간이 달라서 실제로 받는 이자는 원금 전체의 약 절반 수준이에요.</div>']},
  how:['첫 달 넣은 돈은 n개월, 마지막 달 넣은 돈은 1개월치 이자가 붙어요','단리 이자 = 월 납입액 × 월 이율 × n(n+1)/2','이자소득세 15.4%'],
+ ex:"예를 들어 매달 50만 원씩 12개월, 연 4% 적금이면 단리 이자는 약 13만 원이에요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월치 이자만 붙기 때문이에요. 세금 15.4%를 떼면 실제 이자는 약 11만 원이 됩니다.",src:"국세청·소득세법 이자소득 원천징수 (2026-12-27 확인, nts.go.kr)",
  faq:[['적금 금리 4%인데 왜 예금 4%보다 이자가 절반밖에 안 되나요?','예금은 첫날부터 전액에 1년 치 이자가 붙지만, 적금은 매달 나눠 넣어서 평균 예치 기간이 약 절반(6.5개월)이기 때문이에요.'],['중도해지하면 이자는 어떻게 되나요?','약정 금리가 아닌 훨씬 낮은 중도해지 이율이 적용돼 이자가 크게 줄어들어요.']]},
 
 {id:'hourly',name:'시급 월급 계산기',vol:'알바·직장인',desc:'시급·월급·연봉을 서로 바꿔 계산',cat:'work',
@@ -476,6 +523,7 @@ const C=[
  run(){const w=Math.min(num('h2'),40);const mh=Math.round((w+(w>=15?w/40*8:0))*4.345);let h=num('h1'),k=$('h0').value;if(k==='m')h=h/mh;if(k==='y')h=h/12/mh;
   return[W(h)+' /시간',rows([['시급',W(h)],['월 유급시간',mh.toFixed(1)+'시간'],['월급',W(h*mh)],['연봉',W(h*mh*12),1]])+(h<MW?`<div class="note">2027년 최저시급 ${MW.toLocaleString()}원보다 낮아요.</div>`:'')]},
  how:['주 40시간이면 월 유급시간 209시간 (주휴 8시간 포함)','월급 = 시급 × 209시간, 2027 최저 월급 2,236,300원','주 15시간 미만은 주휴수당이 없어요'],
+ ex:"예를 들어 2027년 최저시급 10,700원으로 주 40시간 일하면 월 유급시간 209시간(주휴 8시간 포함)을 곱한 월급은 2,236,300원이에요. 주 15시간 미만으로 일하면 주휴수당이 없어 월급 계산이 달라집니다.",src:"고용노동부 2027년 최저임금 고시 (2026-12-27 확인, moel.go.kr)",
  faq:[['왜 주 40시간 월급을 계산할 때 209시간을 곱하나요?','주 40시간 근무에 유급 주휴 8시간을 더한 48시간 × 월 평균 주수(365 ÷ 7 ÷ 12 ≈ 4.345주)를 반올림하면 209시간이 되기 때문이에요.'],['2027년 최저 월급은 얼마인가요?','2027년 최저시급 10,700원 × 209시간 = 세전 2,236,300원이에요.']]},
 
 {id:'brokerage',name:'중개수수료 계산기',vol:'이사·집',desc:'매매·전세·월세 복비 상한액',cat:'money',
@@ -485,6 +533,7 @@ const C=[
   const f=Math.min(v*rate,cap);
   return[W(f),rows([['거래금액 (환산)',W(v)],['상한요율',(rate*100).toFixed(1)+'%'],['한도액',cap===Infinity?'없음':W(cap)],['중개수수료 상한',W(f),1],['부가세 10% 포함 시',W(f*1.1)]])+'<div class="note">상한액이에요. 이 안에서 중개사와 협의해 정해요. 간이과세 중개사는 부가세가 다를 수 있어요.</div>']},
  how:['월세 환산 = 보증금 + 월세 × 100 (5천만 원 미만이면 × 70)','주택 매매 2억~9억 0.4%, 9억~12억 0.5%','주택 임대 1억~6억 0.3%','공인중개사법 시행규칙 (2021.10.19 개정) 기준'],
+ ex:"예를 들어 4억 원짜리 주택을 매매하면 중개수수료 상한은 0.4%인 160만 원이에요. 이 금액은 상한이라 협의로 낮출 수 있고, 부가세는 별도로 붙을 수 있어요. 월세는 보증금에 월세×100을 더한 환산 금액으로 구간을 정합니다.",src:"국토교통부·공인중개사법 시행규칙 (2026-12-27 확인, molit.go.kr)",
  faq:[['계산된 복비를 무조건 다 내야 하나요?','아니요. 법정 요율은 받을 수 있는 "최대 상한"이에요. 계약서 작성 전에 중개사와 상한 이내에서 협의할 수 있어요.'],['중개수수료도 현금영수증 소득공제가 되나요?','네. 부동산 중개업은 현금영수증 의무발행 업종이므로 10만 원 이상 거래 시 현금영수증을 꼭 발급받으세요.']]},
 
 {id:'acquisition-tax',name:'취득세 계산기',vol:'이사·집',desc:'주택 매매가·보유 수·면적으로 취득세·교육세·농특세',cat:'money',isNew:1,
@@ -518,6 +567,7 @@ const C=[
   tr.push(['지방교육세'+(h==='1'?' (취득세의 10%)':' (0.4% 고정)'),W(edu)],['농어촌특별세'+(big?` (${(nongRate*100).toFixed(1)}%)`:' (85㎡ 이하 비과세)'),W(nong)],['총 납부 예상액 (실효 '+eff+'%)',W(tot),1]);
   return[W(tot),rows(tr)+`<div class="note">${note?note+' ':''}주택 유상 매매 기준 참고용 추정치예요. 일시적 2주택·신혼/청년 특례·오피스텔·상가 등은 위택스나 시군구청 세무과에서 꼭 확인하세요.</div>`]},
  how:['1주택(비조정 2주택 포함): 6억 이하 1%, 6~9억은 (취득가액 × 2 ÷ 3억 − 3)%, 9억 초과 3%','지방교육세: 일반 구간은 취득세의 10%, 다주택 중과(8%·12%)는 0.4% 고정','농어촌특별세: 전용 85㎡ 이하는 비과세, 85㎡ 초과는 일반 0.2% · 8% 중과 0.6% · 12% 중과 1.0%','생애최초 구입: 본인·배우자 무주택, 12억 이하 주택 취득 시 최대 200만 원 감면','지방세법 제11조·제13조의2·제151조, 농어촌특별세법 제4조 기준 (2026.12 확인)'],
+ ex:"예를 들어 5억 원짜리 집을 1주택으로 사면 취득세는 1%인 500만 원, 지방교육세 50만 원을 더해 약 550만 원이에요(전용 85㎡ 이하 기준). 생애최초 구입이면 최대 200만 원까지 감면될 수 있습니다. 다주택이면 세율이 8%나 12%로 크게 올라가요.",src:"행정안전부·지방세법, 위택스 (2026-12-27 확인, wetax.go.kr)",
  faq:[['취득세는 언제까지 내야 하나요?','잔금 지급일(또는 등기일 중 빠른 날)로부터 60일 이내에 신고·납부해야 해요. 기한을 넘기면 무신고·납부지연 가산세가 붙어요.'],['생애최초 취득세 감면을 받았는데 3년 안에 이사하면 어떻게 되나요?','취득일로부터 3개월 이내 상시 거주를 시작해야 하며, 3년 미만 거주 상태에서 매각·증여·임대하면 감면받은 세액이 추징될 수 있어요.'],['전용 85㎡ 이하는 다주택 중과여도 농어촌특별세가 안 나오나요?','네. 농어촌특별세법상 국민주택규모(전용 85㎡ 이하) 주택은 중과세율 적용 여부와 관계없이 농어촌특별세가 비과세돼요.']]},
 
 {id:'electricity',name:'전기요금 계산기',vol:'생활·집',desc:'주택용 저압·고압(아파트) 계절별 누진제 월 전기요금',cat:'life',isNew:1,
@@ -553,6 +603,7 @@ const C=[
   tr.push(['전기요금계',W(elec)],['부가가치세 (10%)',W(vat)],['전력산업기반기금 (2.7%)',W(fund)],['청구 예상 금액 (10원 미만 절사)',W(tot),1]);
   return[W(tot),rows(tr)+`<div class="note"><b>누진 팁</b> · ${tip} 한전 2026년 4분기 요금표(연료비조정단가 +5원, 전력기금 2.7%) 기준이며, TV 수신료(2,500원)와 아파트 공용전기료는 빠져 있어요.</div>`]},
  how:['주택용 저압(단독·빌라)과 고압(아파트)은 기본요금·단가가 달라요','기타 계절은 200·400kWh, 하계(7~8월)는 300·450kWh 기준으로 3단계 누진 적용','하계·동계 1,000kWh 초과분은 슈퍼유저 단가(저압 736.2원 / 고압 601.3원) 적용','전기요금계 = 기본 + 전력량 + 기후환경(9원) + 연료비조정(+5원), 여기에 부가세 10%와 전력산업기반기금 2.7% 가산','한국전력공사 주택용 전력 요금표 기준 (2026.12 확인)'],
+ ex:"예를 들어 기타 계절에 300kWh를 쓰면 처음 200kWh는 1단계, 넘는 100kWh만 2단계 단가가 적용돼요. 전체 사용량에 높은 단가가 붙는 게 아니에요. 여기에 기본요금과 기후환경요금, 연료비조정단가, 부가세와 전력산업기반기금이 더해집니다.",src:"한국전력공사 주택용 전력 요금표 (2026-12-27 확인, kepco.co.kr)",
  faq:[['아파트는 무조건 주택용 고압인가요?','대부분의 대단지 아파트는 종합계약(고압)이지만, 일부 소규모 아파트나 단일계약 단지는 고압·저압 단가 적용 방식이 달라 관리비 고지서를 확인하는 게 가장 정확해요.'],['여름(7~8월)에 전기요금이 덜 나오는 이유는 뭔가요?','하계에는 냉방 부담을 줄이기 위해 1단계가 300kWh, 2단계가 450kWh로 누진 구간이 넓어지기 때문이에요.'],['출산가구 할인(30%)은 언제까지 받을 수 있나요?','출생일로부터 3년 미만 영아가 있는 가구에 월 16,000원 한도로 적용되며, 한전(123)이나 한전ON 앱에서 신청해야 반영돼요.']]},
 
 {id:'stock-avg',name:'주식 물타기 계산기',vol:'주식·투자',desc:'추가 매수 후 평균 매수가(평단가)와 목표 평단가 역산',cat:'money',isNew:1,
@@ -577,6 +628,7 @@ const C=[
   const recAfter=(actualAvg-p2)/p2*100;
   return[W(addAmt),rows([['필요 추가 수량 (정수 기준)',`${ceilQ.toLocaleString('ko-KR')}주 <small>(정확히 ${exactQ.toFixed(2)}주)</small>`],['필요 추가 매수 금액',W(addAmt),1],['매수 후 총 수량',fQ(totQ)],['매수 후 총 투자 금액',W(totAmt)],['매수 후 예상 평단가',W(actualAvg)],['본전까지 필요한 상승률','+'+recAfter.toFixed(1)+'%']])+'<div class="note">증권사 수수료·세금·환율은 빠져 있는 단순 수학 계산 참고용이에요. 특정 종목의 매수나 투자를 권유하지 않아요.</div>']},
  how:['물타기 후 평단가 = (기존 매수금액 + 추가 매수금액) ÷ (기존 수량 + 추가 수량)','목표 평단가 필요 수량 = 기존 수량 × (기존 평단가 − 목표 평단가) ÷ (목표 평단가 − 현재가)','원금 회복(본전) 상승률 = (평단가 − 현재가) ÷ 현재가 × 100','주식·ETF뿐 아니라 코인처럼 소수점 수량도 그대로 계산할 수 있어요'],
+ ex:"예를 들어 10,000원에 100주를 샀다가 8,000원에 100주를 더 사면 평단가는 9,000원이 돼요. 현재가가 8,000원이면 본전까지 12.5% 올라야 합니다. 평단가가 낮아져도 전체 투자금이 늘어난 만큼 손실 금액 자체는 커질 수 있어요.",src:"단순 수학 계산이며 투자 권유가 아닙니다 (2026-12-27 확인)",
  faq:[['주식뿐 아니라 코인·미국 소수점 주식에도 쓸 수 있나요?','네. 보유 수량과 추가 매수 수량에 소수점 숫자(예: 0.5, 1.25)를 그대로 넣어도 평균 매수가가 정확히 계산돼요.'],['증권사 수수료와 세금도 포함되나요?','아니요. 증권사·계좌·해외주식 환율마다 달라서 순수 매수 단가 기준으로만 계산해요. 실제 계좌 평단가는 수수료만큼 소폭 높게 표시될 수 있어요.'],['목표 평단가를 현재가와 똑같이 맞출 수 없나요?','이미 비싸게 산 기존 수량이 남아 있기 때문에 수학적으로 현재가와 완전히 같아질 수는 없어요. 현재가보다 조금 높은 가격을 목표로 잡아야 필요 수량이 계산돼요.']]},
 
 {id:'percent',name:'퍼센트·할인율 계산기',vol:'생활·쇼핑',desc:'할인가·중복할인·증감률·비율·특정 % 금액 한 번에 계산',cat:'life',isNew:1,
@@ -607,6 +659,7 @@ const C=[
   return[fN(val),rows([['기준 값',fN(base)],['비율',rate+'%'],[`기준 값의 ${rate}%`,fN(val),1],['기준 + 비율 (+'+rate+'%)',fN(base+val)],['기준 − 비율 (−'+rate+'%)',fN(base-val)]])];
  },
  how:['할인가 = 정가 × (1 − 할인율 ÷ 100)','중복 할인 최종가 = 정가 × (1 − 1차 할인율) × (1 − 2차 할인율)','증감률(%) = (바뀐 값 − 기준 값) ÷ 기준 값 × 100','비율(%) = 일부 값 ÷ 전체 값 × 100'],
+ ex:"예를 들어 50,000원 상품에 20% 할인 후 10% 쿠폰을 또 쓰면 50,000원×0.8×0.9 = 36,000원이에요. 두 할인을 단순히 더한 30% 할인이 아니라 실제로는 28% 할인입니다. 증감률은 기준 값을 분모로 나눠 계산해요.",src:"단순 수학 계산 (2026-12-27 확인)",
  faq:[['30% 할인에 10% 추가 쿠폰을 쓰면 40% 할인인가요?','아니요. 30% 할인된 금액(70%)에서 다시 10%를 빼므로 최종 가격은 정가의 63%, 즉 실제 할인율은 37%가 돼요.'],['퍼센트(%)와 퍼센트포인트(%p)는 뭐가 다른가요?','금리가 2%에서 3%로 올랐을 때 "1%p 상승"은 단순 차이(3−2)이고, "50% 상승"은 기존 대비 증가 비율을 뜻해요.'],['원래 가격에서 부가세 10%를 더하거나 빼려면 어떻게 하나요?','"A의 B%" 탭에서 비율에 10을 넣으면 "기준 + 10%"가 부가세 포함 금액이에요. 반대로 부가세 포함 금액에서 공급가액을 구하려면 1.1로 나누면 돼요.']]},
 
 {id:'car-tax',name:'자동차세 계산기',vol:'자동차',desc:'배기량·연식으로 1년 자동차세와 연납 할인',cat:'life',
@@ -615,8 +668,53 @@ const C=[
   const age=Math.max(1,num('c3')-num('c2')+1);const cut=e||age<3?0:Math.min(age-2,10)*.05;const tax=base*(1-cut),edu=tax*.3,tot=tax+edu;const y=tot*(334/365)*.05;
   return[W(tot)+' /년',rows([['자동차세',W(base)],['차령 경감',e?'해당 없음':Math.round(cut*100)+'% ('+age+'년차)'],['경감 후 자동차세',W(tax)],['지방교육세 30%',W(edu)],['1년 합계',W(tot),1],['1월 연납 시 할인 (약 4.6%)','− '+W(y)],['1월 연납 금액',W(tot-y)]])+'<div class="note">비영업용 승용차 기준이에요. 1월 연납 할인율(시행령상 5%를 남은 기간만큼)은 법령 개정에 따라 바뀔 수 있어요.</div>']},
  how:['cc당 세액: 1,000cc 이하 80원, 1,600cc 이하 140원, 초과 200원','3년차부터 해마다 5%씩 경감, 최대 50%','지방교육세는 자동차세의 30%','전기차는 연 10만 원 + 교육세 3만 원','지방세법 제127조, 제128조'],
- faq:[['자동차세 1월 연납 신청은 어디서 하나요?','매년 1월 위택스(서울은 이택스) 홈페이지·앱 또는 시군구청 세무과에서 신청하고 납부하면 1년 치 세액에서 공제를 받아요.'],['연납한 뒤 차를 팔면 남은 세금은 돌려받나요?','네. 소유권 이전일 이후 남은 일수만큼 계산해 환급받을 수 있어요.']]}
+ ex:"예를 들어 1,998cc 승용차는 cc당 200원을 곱한 399,600원이 자동차세예요. 지방교육세 30%인 119,880원을 더하면 경감 전 약 519,480원입니다. 차령 3년차부터 해마다 5%씩, 최대 50%까지 경감돼요.",src:"행정안전부·지방세법 제127조, 위택스 (2026-12-27 확인, wetax.go.kr)",
+ faq:[['자동차세 1월 연납 신청은 어디서 하나요?','매년 1월 위택스(서울은 이택스) 홈페이지·앱 또는 시군구청 세무과에서 신청하고 납부하면 1년 치 세액에서 공제를 받아요.'],['연납한 뒤 차를 팔면 남은 세금은 돌려받나요?','네. 소유권 이전일 이후 남은 일수만큼 계산해 환급받을 수 있어요.']]},
+{id:'english-address',name:'영문 주소 변환기',vol:'해외직구·해외배송',desc:'한글 주소를 동·호수까지 영문으로 바꾸고 칸별 복사',cat:'life',isNew:1,
+ form:()=>`<label>우편번호<input id="ea0" inputmode="numeric" value="06164" placeholder="예: 06164"></label><label>기본주소 (한글)<input id="ea1" value="서울특별시 강남구 테헤란로 123" placeholder="예: 경기도 성남시 분당구 판교역로 166"></label><div class="row2"><label>동<input id="ea2" value="101" placeholder="예: 101"></label><label>호<input id="ea3" value="1203" placeholder="예: 1203"></label></div><label>건물명·상세주소 (선택)<input id="ea4" value="" placeholder="예: 행복아파트"></label><p class="cap">공식 영문주소는 행정안전부 주소정보누리집(juso.go.kr)에서 확인할 수 있어요. 이 변환기는 동·호수까지 붙여 해외직구 입력 칸에 맞게 나눠 드려요.</p>`,
+ init(){const b=$('rbody');if(b&&!b.dataset.ea){b.dataset.ea=1;b.addEventListener('click',e=>{const btn=e.target.closest('button[data-copy]');if(!btn)return;navigator.clipboard?.writeText(btn.dataset.copy).then(()=>{btn.textContent='복사됨 ✓';setTimeout(()=>btn.textContent='복사',1500)}).catch(()=>{})})}},
+ run(){
+  const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const CHO=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const JUNG=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const JONG=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const rom=w=>[...w].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;return CHO[Math.floor(c/588)]+JUNG[Math.floor(c%588/28)]+JONG[c%28]}).join('');
+  const cap=w=>w?w[0].toUpperCase()+w.slice(1):w;
+  const PLACE={'센텀중앙로':'Centumjungang-ro','월드컵로':'Worldcup-ro','서울특별시':'Seoul','부산광역시':'Busan','대구광역시':'Daegu','인천광역시':'Incheon','광주광역시':'Gwangju','대전광역시':'Daejeon','울산광역시':'Ulsan','세종특별자치시':'Sejong-si','경기도':'Gyeonggi-do','강원특별자치도':'Gangwon-do','강원도':'Gangwon-do','충청북도':'Chungcheongbuk-do','충청남도':'Chungcheongnam-do','전북특별자치도':'Jeonbuk-do','전라북도':'Jeollabuk-do','전라남도':'Jeollanam-do','경상북도':'Gyeongsangbuk-do','경상남도':'Gyeongsangnam-do','제주특별자치도':'Jeju-do','제주도':'Jeju-do'};
+  const SUF=[['특별자치시','-si'],['특별자치도','-do'],['특별시',''],['광역시',''],['대로','-daero'],['번길','beon-gil'],['로','-ro'],['길','-gil'],['동','-dong'],['읍','-eup'],['면','-myeon'],['리','-ri'],['구','-gu'],['시','-si'],['군','-gun'],['도','-do']];
+  const convTok=t=>{
+    if(PLACE[t])return PLACE[t];
+    const m=t.match(/^([가-힣]+?)(\d+(?:-\d+)?)(번길|로|길)?$/);
+    if(m&&m[3])return cap(rom(m[1]))+m[2]+(m[3]==='번길'?'beon-gil':'-'+rom(m[3]));
+    for(const [suf,en] of SUF){if(t.length>suf.length&&t.endsWith(suf))return cap(rom(t.slice(0,-suf.length)))+en}
+    return cap(rom(t));
+  };
+  const zip=$('ea0').value.trim(),addr=$('ea1').value.trim(),dong=$('ea2').value.trim(),ho=$('ea3').value.trim(),bld=$('ea4').value.trim();
+  if(!addr)return['기본주소를 입력해 주세요','<div class="note">예: 서울특별시 강남구 테헤란로 123</div>'];
+  const toks=addr.split(/\s+/).filter(Boolean);
+  let state='',city='',gu='',rest=[];
+  toks.forEach((t,i)=>{
+    if(i===0&&(PLACE[t]||/(특별시|광역시|특별자치시|특별자치도|도)$/.test(t))){state=convTok(t);if(/특별시|광역시|특별자치시/.test(t))city=state.replace(/-si$/,'')}
+    else if(!gu&&rest.length===0&&/구$/.test(t)&&!/^\d/.test(t)){gu=convTok(t)}
+    else if(!city&&rest.length===0&&/(시|군)$/.test(t)&&!/^\d/.test(t)){city=convTok(t).replace(/-(si|gun)$/,'')}
+    else rest.push(/^\d+(-\d+)?$/.test(t)?t:convTok(t));
+  });
+  if(!city)city=state.replace(/-(si|do)$/,'');
+  const numTok=rest.length&&/^\d+(-\d+)?$/.test(rest[rest.length-1])?rest.pop():'';
+  const road=[rest.join(' '),gu].filter(Boolean).join(', ');
+  const detail=[ho?ho+'-ho':'',dong?dong+'-dong':''].filter(Boolean).join(', ');
+  const line1=[detail,numTok,road].filter(Boolean).join(detail||numTok?', ':' ');
+  const line2=bld?cap(rom(bld.replace(/아파트$/,' Apt').replace(/오피스텔$/,' Officetel').replace(/빌라$/,' Villa'))):'';
+  const full=[line1,line2,city,state,zip,'South Korea'].filter(Boolean).join(', ');
+  const fields=[['Address 1',line1],['Address 2',line2||'(없음)'],['City',city],['State / Province',state],['ZIP / Postal Code',zip],['Country','South Korea'],['전체 주소 (한 줄)',full]];
+  const trs=fields.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td><td><button type="button" class="copy-btn" data-copy="${esc(v==='(없음)'?'':v)}">복사</button></td></tr>`).join('');
+  return[esc(full),'<table>'+trs+'</table><div class="note">해외직구 사이트 입력 칸에 위 순서대로 복사해 넣으면 돼요. 동·호수는 Address 1 맨 앞에 붙였어요. 공식 영문주소 표기와 다를 수 있으니, 중요한 서류는 <a href="https://www.juso.go.kr" target="_blank" rel="noopener">주소정보누리집(juso.go.kr)</a>에서 한 번 더 확인하세요.</div>'];
+ },
+ how:['한글 주소를 국어의 로마자 표기법에 따라 영문으로 바꿔요','동·호수는 101-dong, 1203-ho처럼 붙여 Address 1 맨 앞에 넣어요','해외직구 입력 칸(Address 1·2, City, State, ZIP)에 맞게 나눠서 복사 버튼을 드려요','<a href="/guide/english-address-howto/">영문 주소 쓰는 법 안내 글 보기</a>'],
+ ex:"예를 들어 서울특별시 강남구 테헤란로 123, 101동 1203호는 1203-ho, 101-dong, 123, Teheran-ro, Gangnam-gu, Seoul, 06164, South Korea가 돼요. 해외 사이트에서는 Address 1에 동·호수와 도로명까지, City에 Seoul, ZIP에 우편번호를 넣으면 됩니다.",src:"행정안전부 주소정보누리집(juso.go.kr) 영문주소 표기 방식 참고 (2026-12-27 확인)",
+ faq:[['아파트 동·호수는 영문으로 어떻게 쓰나요?','101동 1203호는 101-dong, 1203-ho로 써요. 해외직구에서는 Address 1 맨 앞에 1203-ho, 101-dong처럼 호수부터 쓰는 방식이 널리 쓰여요.'],['City와 State 칸에는 뭘 넣나요?','City에는 시·군 이름(예: Seongnam), State/Province에는 도 이름(예: Gyeonggi-do)을 넣어요. 서울·부산 같은 광역시는 City와 State에 같은 이름을 넣으면 돼요.'],['우편번호는 꼭 넣어야 하나요?','네. 해외 배송에서는 우편번호가 배송 지역을 정하는 핵심 정보라서, 5자리 우편번호를 ZIP/Postal Code 칸에 꼭 넣어야 해요.'],['공식 영문주소와 다를 수 있나요?','도로명 영문 표기는 공식 주소 데이터와 다를 수 있어요. 여권·계약서 같은 중요한 서류는 주소정보누리집(juso.go.kr)에서 공식 영문주소를 확인하세요.']]}
 ];
+
 
 let cur=null;
 const updateMoneyHints=()=>{
@@ -632,10 +730,25 @@ const calc=()=>{if(!cur)return;updateMoneyHints();const [big,body]=cur.run();$('
 const S=window.STATIC,U=id=>S?(id?'/'+id+'/':'/'):'#'+(id||'home');
 const WP=document.body.dataset.page==='waste';
 const BP=document.body.dataset.page==='bag';
+const GP=(document.body.dataset.page||'').startsWith('guide');
+const NAV_IDS=['english-address','severance','unemployment','acquisition-tax'];
+const GUIDES=[
+  ['severance-mistakes','퇴직금 계산할 때 자주 틀리는 것','일·급여'],
+  ['juhyu-conditions','주휴수당 받는 조건','일·급여'],
+  ['unemployment-180','실업급여 180일, 실제로는 몇 개월 일해야 할까','일·급여'],
+  ['vat-general-simple','일반과세자와 간이과세자, 부가세 계산이 다른 이유','사장님·세금'],
+  ['insurance-meal','식대 20만 원이 4대보험료를 줄이는 이유','일·급여'],
+  ['annual-leave-promotion','안 쓴 연차, 무조건 돈으로 받을 수 있을까','일·급여'],
+  ['freelance-33','3.3% 떼고 받으면 세금이 끝난 걸까','사장님·세금'],
+  ['loan-repayment','원리금균등과 원금균등, 어느 쪽이 유리할까','집·대출·저축'],
+  ['dsr-ltv','DSR과 LTV, 대출 한도는 어느 쪽으로 정해질까','집·대출·저축'],
+  ['electricity-tier','전기요금 누진제, 구간을 넘으면 전체에 높은 요금이 붙을까','생활·차'],
+  ['english-address-howto','영문 주소 쓰는 법, 동·호수부터 해외직구 칸까지','생활·차'],
+];
 const nav=()=>{
   $('logo').href=U();
-  const items=C.map(c=>{const short=c.name.replace(' 계산기','');return `<a href="${U(c.id)}" class="${cur===c?'on':''}">${NAV_SHORT[short]||short}</a>`}).join('');
-  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP&&!BP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a><a href="/bag/" class="waste-pill${BP?' on':''}">종량제봉투</a>`+items;
+  const items=NAV_IDS.map(id=>C.find(c=>c.id===id)).filter(Boolean).map(c=>{const short=c.name.replace(' 계산기','');return `<a href="${U(c.id)}" class="${cur===c?'on':''}">${NAV_SHORT[short]||short}</a>`}).join('');
+  $('nav').innerHTML=`<a href="${U()}" class="${!cur&&!WP&&!BP&&!GP?'on':''}">전체</a><a href="/waste/" class="waste-pill${WP?' on':''}">대형폐기물</a><a href="/bag/" class="waste-pill${BP?' on':''}">종량제봉투</a><a href="/guide/" class="guide-pill${GP?' on':''}">안내 글</a>`+items;
 };
 
 const cardHtml=c=>`<a class="card" href="${U(c.id)}" data-cat="${c.cat}" data-kw="${(c.name+c.vol+c.desc+CAT_LABEL[c.cat]).replace(/\s/g,'')}"><div class="card-top"><em>${c.vol}</em>${c.isNew?'<span class="new-tag">NEW</span>':''}</div><b>${c.name}</b><span>${c.desc}</span><span class="go-arw">바로 계산 →</span></a>`;
@@ -702,7 +815,7 @@ function route(){
     <span class="search-ico" aria-hidden="true">⌕</span>
     <input id="homeQ" type="search" placeholder="계산기 · 폐기물 · 종량제봉투 검색 (예: 퇴직금, 물타기, 침대, 20L)" autocomplete="off" aria-label="계산기 및 생활 비용 검색">
    </div>
-   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a><a href="/bag/">종량제봉투</a>${quick.map(c=>`<a href="${U(c.id)}">${NAV_SHORT[c.name.replace(' 계산기','')]||c.name.replace(' 계산기','')}</a>`).join('')}</div>
+   <div class="quick-row"><span>자주 찾는</span><a href="/waste/">대형폐기물</a><a href="/bag/">종량제봉투</a><a href="/guide/">안내 글</a><a href="/english-address/">영문 주소</a>${quick.map(c=>`<a href="${U(c.id)}">${NAV_SHORT[c.name.replace(' 계산기','')]||c.name.replace(' 계산기','')}</a>`).join('')}</div>
   </section>
   <div class="waste-hit" id="wasteHit" hidden></div>
   <div class="banner-grid">
@@ -748,6 +861,10 @@ function route(){
   <div class="tabs" id="catTabs" role="tablist">${tabsHtml}</div>
   <div class="grid" id="calcGrid">${C.map(cardHtml).join('')}</div>
   <div class="empty-msg" id="emptyMsg" hidden>검색어에 맞는 항목이 없어요. 다른 단어로 찾아보세요.</div>
+  <section class="guide-sec" aria-label="돈 계산 안내 글">
+   <div class="guide-head"><h2>돈 계산 안내 글</h2><a href="/guide/">전체 보기 →</a></div>
+   <div class="guide-grid">${GUIDES.map(([slug,title,cat])=>`<a class="guide-card" href="/guide/${slug}/"><b>${title}</b><em>${cat}</em></a>`).join('')}</div>
+  </section>
   <div class="ad">${S?'':'광고 자리 (애드센스 승인 후)'}</div>`;
   bindHome();scrollTo(0,0);return;
  }
@@ -777,6 +894,7 @@ function route(){
   <ul class="how">${cur.how.map(x=>`<li>${x}</li>`).join('')}</ul>
   <p class="cap" style="margin:12px 0 0">결과는 참고용 추정치예요. 실제 금액은 개인 상황과 기관 기준에 따라 달라질 수 있어요.</p>
  </section>
+ ${cur.ex?`<section class="how-box" style="margin-top:18px"><h2>숫자 예시로 보기</h2><p style="line-height:1.7">${cur.ex}</p><p class="cap">출처·기준: ${cur.src||''}</p></section>`:''}
  ${faqHtml}
  <h2>함께 많이 쓰는 계산기</h2>
  <div class="grid">${rel.map(cardHtml).join('')}</div>`;
