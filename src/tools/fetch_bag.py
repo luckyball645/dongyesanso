@@ -38,7 +38,7 @@ def main():
     if len(rows) < total * 0.9 or len(rows) < 200:
         raise SystemExit('받은 행 수가 너무 적어 저장하지 않음')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({'keys': KEYS, 'rows': rows}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'keys': KEYS, 'rows': rows}, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 
 
 if __name__ == '__main__':
