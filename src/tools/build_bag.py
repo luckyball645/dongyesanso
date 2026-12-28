@@ -8,7 +8,7 @@ src/data/bag.json(공공데이터포털 전국종량제봉투가격표준데이�
 
 사용: python build_bag.py [출력폴더]   (기본: src/dist)
 """
-import os, re, sys, json, html, statistics
+import os, re, sys, json, html, statistics, datetime
 from collections import OrderedDict
 from urllib.parse import quote
 
@@ -18,6 +18,7 @@ DATA = os.path.join(HERE, '..', 'data', 'bag.json')
 WASTE_DATA = os.path.join(HERE, '..', 'data', 'waste.json')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist')
 DOM = 'https://dongyesanso.com'
+CHANGED = set()
 E = html.escape
 
 SIDO_ALIAS = {'강원도': '강원특별자치도', '전라북도': '전북특별자치도'}
@@ -153,7 +154,11 @@ def page(path, title, desc, body, faq=None):
     t = t.replace('<p>요율 기준일:', '<nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a></nav><p>요율 기준일:')
     d = os.path.join(OUT, *path.strip('/').split('/'))
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(t)
+    _f = os.path.join(d, 'index.html')
+    _old = open(_f, encoding='utf-8', newline='').read().replace('\r\n', '\n') if os.path.exists(_f) else None
+    if _old != t:
+        CHANGED.add(path)
+    open(_f, 'w', encoding='utf-8', newline='\n').write(t)
     return path
 
 
@@ -362,9 +367,17 @@ def main():
     sm = os.path.join(OUT, 'sitemap.xml')
     if os.path.exists(sm):
         x = open(sm, encoding='utf-8').read()
-        x = re.sub(r'<url><loc>[^<]*/bag/[^<]*</loc></url>\n', '', x)
-        x = x.replace('</urlset>', ''.join(f'<url><loc>{DOM}{quote(u)}</loc></url>\n' for u in urls) + '</urlset>')
-        open(sm, 'w', encoding='utf-8').write(x)
+        _old_dates = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', x))
+        _root_sm = os.path.join(HERE, '..', '..', 'sitemap.xml')
+        if os.path.exists(_root_sm):
+            for _u, _d in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', open(_root_sm, encoding='utf-8').read()):
+                _old_dates.setdefault(_u, _d)
+        _today = datetime.date.today().isoformat()
+        def _lm(u):
+            return _today if u in CHANGED or DOM + quote(u) not in _old_dates else _old_dates[DOM + quote(u)]
+        x = re.sub(r'<url><loc>[^<]*/bag/[^<]*</loc>(<lastmod>[^<]*</lastmod>)?</url>\n', '', x)
+        x = x.replace('</urlset>', ''.join(f'<url><loc>{DOM}{quote(u)}</loc><lastmod>{_lm(u)}</lastmod></url>\n' for u in urls) + '</urlset>')
+        open(sm, 'w', encoding='utf-8', newline='\n').write(x)
     print(len(urls), 'bag pages', f'({len(keys)} regions, {len(urls) - len(keys) - 1} size comparisons)')
 
 

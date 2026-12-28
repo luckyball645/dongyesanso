@@ -1,7 +1,15 @@
-import os,re,json,html
+import os,re,json,html,datetime
 SRC=os.path.join(os.path.dirname(__file__),'..','index.html')
 OUT=os.path.join(os.path.dirname(__file__),'..','dist')
 DOM='https://dongyesanso.com'
+CHANGED=set()
+OLD_LASTMOD={}
+for _sm in (os.path.join(OUT,'sitemap.xml'),os.path.join(os.path.dirname(__file__),'..','..','sitemap.xml')):
+    if os.path.exists(_sm):
+        OLD_LASTMOD=dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>',open(_sm,encoding='utf-8').read()))
+        if OLD_LASTMOD: break
+def lastmod(u):
+    return datetime.date.today().isoformat() if u in CHANGED or DOM+u not in OLD_LASTMOD else OLD_LASTMOD[DOM+u]
 s=open(SRC,encoding='utf-8').read()
 calcs=re.findall(r"\{id:'([a-z\-]+)',name:'([^']+)',vol:'[^']*',desc:'([^']+)'",s)
 
@@ -76,7 +84,10 @@ def page(pid,title,desc,body=''):
     t=t.replace(' · 미리보기 버전','')
     t=t.replace('<p>요율 기준일:','<nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a></nav><p>요율 기준일:')
     d=os.path.join(OUT,'' if pid=='home' else pid);os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(t)
+    _f=os.path.join(d,'index.html')
+    _old=open(_f,encoding='utf-8',newline='').read().replace('\r\n','\n') if os.path.exists(_f) else None
+    if _old!=t: CHANGED.add(path)
+    open(_f,'w',encoding='utf-8',newline='\n').write(t)
     return path
 
 def guide_body(title,inner,calc_href,calc_label,src_html):
@@ -318,11 +329,11 @@ _t=_t.replace('<nav class="scroll" id="nav"></nav>',f'<nav class="scroll" id="na
 _t=_t.replace('<main class="wrap" id="app"></main>','<main class="wrap" id="app"><h1>페이지를 찾을 수 없어요</h1><div class="page"><p>주소가 바뀌었거나 없어진 페이지예요.</p><p><a href="/">돈계산소 홈으로 가기</a> · <a href="/waste/">대형폐기물 수수료</a> · <a href="/bag/">종량제봉투 가격</a> · <a href="/guide/">안내 글</a></p></div></main>')
 _t=_t.replace(' · 미리보기 버전','')
 _t=_t.replace('<p>요율 기준일:','<nav><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a></nav><p>요율 기준일:')
-open(os.path.join(OUT,'404.html'),'w',encoding='utf-8').write(_t)
-open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
-open(os.path.join(OUT,'robots.txt'),'w',encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
-open(os.path.join(OUT,'CNAME'),'w',encoding='utf-8').write('dongyesanso.com\n')
-open(os.path.join(OUT,'ads.txt'),'w',encoding='utf-8').write('google.com, pub-1072332630095582, DIRECT, f08c47fec0942fa0\n')
+open(os.path.join(OUT,'404.html'),'w',encoding='utf-8',newline='\n').write(_t)
+open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8',newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+open(os.path.join(OUT,'robots.txt'),'w',encoding='utf-8',newline='\n').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
+open(os.path.join(OUT,'CNAME'),'w',encoding='utf-8',newline='\n').write('dongyesanso.com\n')
+open(os.path.join(OUT,'ads.txt'),'w',encoding='utf-8',newline='\n').write('google.com, pub-1072332630095582, DIRECT, f08c47fec0942fa0\n')
 print(len(urls),'pages',f'(FAQ schema: {len(FAQS)} calcs, guides: {len(GUIDE_ARTICLES)})')
 # 대형폐기물(/waste/) 및 종량제봉투(/bag/) 페이지도 같이 만들고 sitemap에 넣기
 import subprocess,sys
